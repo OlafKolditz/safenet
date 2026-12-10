@@ -1,0 +1,822 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  GREAT cell THM benchmark, Scenario II of the GREAT Cell Modelling Specification v3 (09.12.2026)
+  Case HM3a-GW-A-T15: greywacke, Load A, T0 = 15 degC, 2D plane strain (THERMO_HYDRO_MECHANICS)
+  Isothermal HM control (T0 = T_in = 15 degC)
+
+  Mesh   : make_great_cell_mesh.py (quadratic triangles; T, p order 1, u order 2)
+           make_great_cell_mesh_frac.py: MaterialIDs 0 rock (r <= 0.1 m, no sheath),
+           MaterialIDs 1 fracture zone of width 0.001 m along y = 0 (THM3a)
+  Fracture zone: orthotropic, E_n = k_n a = 1e+08 Pa, G = k_t a = 5e+07 Pa;
+           static aperture w_ini = 1e-06 m, cubic law, k_xx along the fracture; Biot 1
+  Schedule (Table 8):
+     0 - 1800 s : linear ramp of Load A (Table 3, DSS = mean of the neighbouring PEE)
+      PEE 1 & 1a : 10.00 MPa    DSS 1 & 1a :  8.320 MPa
+      PEE 2 & 2a :  6.64 MPa    DSS 2 & 2a :  5.550 MPa
+      PEE 3 & 3a :  4.46 MPa    DSS 3 & 3a :  2.815 MPa
+      PEE 4 & 4a :  1.17 MPa    DSS 4 & 4a :  1.085 MPa
+      PEE 5 & 5a :  1.00 MPa    DSS 5 & 5a :  2.410 MPa
+      PEE 6 & 6a :  3.82 MPa    DSS 6 & 6a :  5.810 MPa
+      PEE 7 & 7a :  7.80 MPa    DSS 7 & 7a :  8.875 MPa
+      PEE 8 & 8a :  9.95 MPa    DSS 8 & 8a :  9.975 MPa
+  1800 - 2000 s : hold, Q = 0
+  2000 - 2020 s : Q linear 0 -> Q0
+  2020 - 5600 s : Q = Q0
+     inlet (centre node): thermal source term Q_T = Q_m c_w (T_in - T_w), T_in = 15 degC,
+     c_w = 4189 J/(kg K) (Eq. 4 of spec v3; st_inlet_v3.py)
+     Q0 = 0.1 ml/min = 1.667e-09 m3/s; Q2D = Q0/B = 8.333e-09 m3/s per m (B = 0.2 m)
+     -> mass rate Q_m = 999.1 kg/m3 * Q2D = 8.326e-06 kg/s per m (equation_balance_type = mass)
+  BC/IC (Table 9): T0 = 288.15 K uniform (T_ref = T0), adiabatic perimeter;
+     p0 = 0 (gauge, p_abs = p + 9 MPa), p = 0 on the perimeter; u = 0, zero initial stress
+  Rock (Table 2/6): E = 26.85 GPa, nu = 0.27, Biot = 0.8, porosity = 0.005,
+     rho_s = 2650 kg/m3, k = 2.58e-19 m2, lambda_s = 2.5 W/(m K),
+     c_s = 850 J/(kg K), alpha_s = 8e-06 1/K
+  Water (Table 4/7): IAPWS-IF97 fits at 9 MPa: rho(T,p) = rho9(T)(1 + beta_p(T) p), mu(T), c(T), beta_f = -1/rho drho/dT,
+     lambda_f = 0.6 W/(m K)
+-->
+<OpenGeoSysProject>
+    <python_script>st_inlet_v3.py</python_script>
+    <meshes>
+        <mesh>domain.vtu</mesh>
+        <mesh>PEE_1.vtu</mesh>
+        <mesh>PEE_2.vtu</mesh>
+        <mesh>PEE_3.vtu</mesh>
+        <mesh>PEE_4.vtu</mesh>
+        <mesh>PEE_5.vtu</mesh>
+        <mesh>PEE_6.vtu</mesh>
+        <mesh>PEE_7.vtu</mesh>
+        <mesh>PEE_8.vtu</mesh>
+        <mesh>DSS_1.vtu</mesh>
+        <mesh>DSS_2.vtu</mesh>
+        <mesh>DSS_3.vtu</mesh>
+        <mesh>DSS_4.vtu</mesh>
+        <mesh>DSS_5.vtu</mesh>
+        <mesh>DSS_6.vtu</mesh>
+        <mesh>DSS_7.vtu</mesh>
+        <mesh>DSS_8.vtu</mesh>
+        <mesh>outer_boundary.vtu</mesh>
+        <mesh>fix_bottom.vtu</mesh>
+        <mesh>fix_left.vtu</mesh>
+        <mesh>center.vtu</mesh>
+        <mesh>probe_circle.vtu</mesh>
+        <mesh>fracture_line.vtu</mesh>
+    </meshes>
+    <processes>
+        <process>
+            <name>THM</name>
+            <type>THERMO_HYDRO_MECHANICS</type>
+            <integration_order>4</integration_order>
+            <constitutive_relation id="0">
+                <type>LinearElasticIsotropic</type>
+                <youngs_modulus>E_rock</youngs_modulus>
+                <poissons_ratio>nu_rock</poissons_ratio>
+            </constitutive_relation>
+            <constitutive_relation id="1">
+                <!-- fracture zone: E_n = k_n a, G = k_t a, E_t = E_rock -->
+                <type>LinearElasticOrthotropic</type>
+                <youngs_moduli>E_frac</youngs_moduli>
+                <shear_moduli>G_frac</shear_moduli>
+                <poissons_ratios>nu_frac</poissons_ratios>
+            </constitutive_relation>
+            <process_variables>
+                <temperature>temperature</temperature>
+                <pressure>pressure</pressure>
+                <displacement>displacement</displacement>
+            </process_variables>
+            <equation_balance_type>mass</equation_balance_type>
+            <specific_body_force>0 0</specific_body_force>
+            <secondary_variables>
+                <secondary_variable internal_name="sigma" output_name="sigma"/>
+                <secondary_variable internal_name="epsilon" output_name="epsilon"/>
+                <secondary_variable internal_name="velocity" output_name="darcy_velocity"/>
+            </secondary_variables>
+        </process>
+    </processes>
+    <media>
+        <medium id="0">
+            <phases>
+                <phase>
+                    <type>AqueousLiquid</type>
+                    <properties>
+                        <property>
+                            <name>density</name>
+                            <type>Function</type>
+                            <value>
+                                <expression>((-0.7371328659)*((temperature-273.15)/100)^6 + (6.166202604)*((temperature-273.15)/100)^5 + (-22.58068775)*((temperature-273.15)/100)^4 + (45.30521055)*((temperature-273.15)/100)^3 + (-72.73828705)*((temperature-273.15)/100)^2 + (2.793367159)*((temperature-273.15)/100)^1 + (1004.251818))*(1 + exp((0.0150674946)*((temperature-273.15)/100)^6 + (-0.1304944109)*((temperature-273.15)/100)^5 + (0.4820172092)*((temperature-273.15)/100)^4 + (-0.9622795991)*((temperature-273.15)/100)^3 + (1.310697332)*((temperature-273.15)/100)^2 + (-0.7637881955)*((temperature-273.15)/100)^1 + (-21.41807298))*liquid_phase_pressure)</expression>
+                            </value>
+                            <dvalue>
+                                <variable_name>temperature</variable_name>
+                                <expression>((-0.04422797195)*((temperature-273.15)/100)^5 + (0.3083101302)*((temperature-273.15)/100)^4 + (-0.9032275099)*((temperature-273.15)/100)^3 + (1.359156316)*((temperature-273.15)/100)^2 + (-1.454765741)*((temperature-273.15)/100)^1 + (0.02793367159))*(1 + exp((0.0150674946)*((temperature-273.15)/100)^6 + (-0.1304944109)*((temperature-273.15)/100)^5 + (0.4820172092)*((temperature-273.15)/100)^4 + (-0.9622795991)*((temperature-273.15)/100)^3 + (1.310697332)*((temperature-273.15)/100)^2 + (-0.7637881955)*((temperature-273.15)/100)^1 + (-21.41807298))*liquid_phase_pressure) + ((-0.7371328659)*((temperature-273.15)/100)^6 + (6.166202604)*((temperature-273.15)/100)^5 + (-22.58068775)*((temperature-273.15)/100)^4 + (45.30521055)*((temperature-273.15)/100)^3 + (-72.73828705)*((temperature-273.15)/100)^2 + (2.793367159)*((temperature-273.15)/100)^1 + (1004.251818))*exp((0.0150674946)*((temperature-273.15)/100)^6 + (-0.1304944109)*((temperature-273.15)/100)^5 + (0.4820172092)*((temperature-273.15)/100)^4 + (-0.9622795991)*((temperature-273.15)/100)^3 + (1.310697332)*((temperature-273.15)/100)^2 + (-0.7637881955)*((temperature-273.15)/100)^1 + (-21.41807298))*((0.000904049676)*((temperature-273.15)/100)^5 + (-0.006524720545)*((temperature-273.15)/100)^4 + (0.01928068837)*((temperature-273.15)/100)^3 + (-0.02886838797)*((temperature-273.15)/100)^2 + (0.02621394664)*((temperature-273.15)/100)^1 + (-0.007637881955))*liquid_phase_pressure</expression>
+                            </dvalue>
+                            <dvalue>
+                                <variable_name>liquid_phase_pressure</variable_name>
+                                <expression>((-0.7371328659)*((temperature-273.15)/100)^6 + (6.166202604)*((temperature-273.15)/100)^5 + (-22.58068775)*((temperature-273.15)/100)^4 + (45.30521055)*((temperature-273.15)/100)^3 + (-72.73828705)*((temperature-273.15)/100)^2 + (2.793367159)*((temperature-273.15)/100)^1 + (1004.251818))*exp((0.0150674946)*((temperature-273.15)/100)^6 + (-0.1304944109)*((temperature-273.15)/100)^5 + (0.4820172092)*((temperature-273.15)/100)^4 + (-0.9622795991)*((temperature-273.15)/100)^3 + (1.310697332)*((temperature-273.15)/100)^2 + (-0.7637881955)*((temperature-273.15)/100)^1 + (-21.41807298))</expression>
+                            </dvalue>
+                        </property>
+                        <property>
+                            <name>viscosity</name>
+                            <type>Function</type>
+                            <value>
+                                <expression>exp((0.0070024274)*((temperature-273.15)/100)^6 + (-0.0841573623)*((temperature-273.15)/100)^5 + (0.4142817398)*((temperature-273.15)/100)^4 + (-1.144754205)*((temperature-273.15)/100)^3 + (2.114814803)*((temperature-273.15)/100)^2 + (-3.111207612)*((temperature-273.15)/100)^1 + (-6.362297104))</expression>
+                            </value>
+                            <dvalue>
+                                <variable_name>temperature</variable_name>
+                                <expression>exp((0.0070024274)*((temperature-273.15)/100)^6 + (-0.0841573623)*((temperature-273.15)/100)^5 + (0.4142817398)*((temperature-273.15)/100)^4 + (-1.144754205)*((temperature-273.15)/100)^3 + (2.114814803)*((temperature-273.15)/100)^2 + (-3.111207612)*((temperature-273.15)/100)^1 + (-6.362297104))*((0.000420145644)*((temperature-273.15)/100)^5 + (-0.004207868115)*((temperature-273.15)/100)^4 + (0.01657126959)*((temperature-273.15)/100)^3 + (-0.03434262614)*((temperature-273.15)/100)^2 + (0.04229629606)*((temperature-273.15)/100)^1 + (-0.03111207612))</expression>
+                            </dvalue>
+                            <dvalue>
+                                <variable_name>liquid_phase_pressure</variable_name>
+                                <expression>0</expression>
+                            </dvalue>
+                        </property>
+                        <property>
+                            <name>specific_heat_capacity</name>
+                            <type>Function</type>
+                            <value>
+                                <expression>(12.96742413)*((temperature-273.15)/100)^8 + (-143.4599212)*((temperature-273.15)/100)^7 + (661.3126116)*((temperature-273.15)/100)^6 + (-1631.620816)*((temperature-273.15)/100)^5 + (2334.197113)*((temperature-273.15)/100)^4 + (-1948.192795)*((temperature-273.15)/100)^3 + (991.3234396)*((temperature-273.15)/100)^2 + (-263.4883542)*((temperature-273.15)/100)^1 + (4183.185637)</expression>
+                            </value>
+                            <dvalue>
+                                <variable_name>temperature</variable_name>
+                                <expression>(1.03739393)*((temperature-273.15)/100)^7 + (-10.04219449)*((temperature-273.15)/100)^6 + (39.6787567)*((temperature-273.15)/100)^5 + (-81.58104081)*((temperature-273.15)/100)^4 + (93.3678845)*((temperature-273.15)/100)^3 + (-58.44578385)*((temperature-273.15)/100)^2 + (19.82646879)*((temperature-273.15)/100)^1 + (-2.634883542)</expression>
+                            </dvalue>
+                            <dvalue>
+                                <variable_name>liquid_phase_pressure</variable_name>
+                                <expression>0</expression>
+                            </dvalue>
+                        </property>
+                        <property>
+                            <name>thermal_conductivity</name>
+                            <type>Constant</type>
+                            <value>0.6</value>
+                        </property>
+                        <property>
+                            <name>thermal_expansivity</name>
+                            <type>Function</type>
+                            <value>
+                                <expression>-((-0.04422797195)*((temperature-273.15)/100)^5 + (0.3083101302)*((temperature-273.15)/100)^4 + (-0.9032275099)*((temperature-273.15)/100)^3 + (1.359156316)*((temperature-273.15)/100)^2 + (-1.454765741)*((temperature-273.15)/100)^1 + (0.02793367159))/((-0.7371328659)*((temperature-273.15)/100)^6 + (6.166202604)*((temperature-273.15)/100)^5 + (-22.58068775)*((temperature-273.15)/100)^4 + (45.30521055)*((temperature-273.15)/100)^3 + (-72.73828705)*((temperature-273.15)/100)^2 + (2.793367159)*((temperature-273.15)/100)^1 + (1004.251818))</expression>
+                            </value>
+                            <dvalue>
+                                <variable_name>temperature</variable_name>
+                                <expression>0</expression>
+                            </dvalue>
+                            <dvalue>
+                                <variable_name>liquid_phase_pressure</variable_name>
+                                <expression>0</expression>
+                            </dvalue>
+                        </property>
+                    </properties>
+                </phase>
+                <phase>
+                    <type>Solid</type>
+                    <properties>
+                        <property>
+                            <name>density</name>
+                            <type>Constant</type>
+                            <value>2650</value>
+                        </property>
+                        <property>
+                            <name>thermal_conductivity</name>
+                            <type>Constant</type>
+                            <value>2.5</value>
+                        </property>
+                        <property>
+                            <name>specific_heat_capacity</name>
+                            <type>Constant</type>
+                            <value>850</value>
+                        </property>
+                        <property>
+                            <name>thermal_expansivity</name>
+                            <type>Constant</type>
+                            <value>8e-06</value>
+                        </property>
+                    </properties>
+                </phase>
+            </phases>
+            <properties>
+                <property>
+                    <name>permeability</name>
+                    <type>Constant</type>
+                    <value>2.58e-19</value>
+                </property>
+                <property>
+                    <name>porosity</name>
+                    <type>Constant</type>
+                    <value>0.005</value>
+                </property>
+                <property>
+                    <name>biot_coefficient</name>
+                    <type>Constant</type>
+                    <value>0.8</value>
+                </property>
+                <property>
+                    <name>thermal_conductivity</name>
+                    <type>EffectiveThermalConductivityPorosityMixing</type>
+                </property>
+            </properties>
+        </medium>
+        <medium id="1">
+            <phases>
+                <phase>
+                    <type>AqueousLiquid</type>
+                    <properties>
+                        <property>
+                            <name>density</name>
+                            <type>Function</type>
+                            <value>
+                                <expression>((-0.7371328659)*((temperature-273.15)/100)^6 + (6.166202604)*((temperature-273.15)/100)^5 + (-22.58068775)*((temperature-273.15)/100)^4 + (45.30521055)*((temperature-273.15)/100)^3 + (-72.73828705)*((temperature-273.15)/100)^2 + (2.793367159)*((temperature-273.15)/100)^1 + (1004.251818))*(1 + exp((0.0150674946)*((temperature-273.15)/100)^6 + (-0.1304944109)*((temperature-273.15)/100)^5 + (0.4820172092)*((temperature-273.15)/100)^4 + (-0.9622795991)*((temperature-273.15)/100)^3 + (1.310697332)*((temperature-273.15)/100)^2 + (-0.7637881955)*((temperature-273.15)/100)^1 + (-21.41807298))*liquid_phase_pressure)</expression>
+                            </value>
+                            <dvalue>
+                                <variable_name>temperature</variable_name>
+                                <expression>((-0.04422797195)*((temperature-273.15)/100)^5 + (0.3083101302)*((temperature-273.15)/100)^4 + (-0.9032275099)*((temperature-273.15)/100)^3 + (1.359156316)*((temperature-273.15)/100)^2 + (-1.454765741)*((temperature-273.15)/100)^1 + (0.02793367159))*(1 + exp((0.0150674946)*((temperature-273.15)/100)^6 + (-0.1304944109)*((temperature-273.15)/100)^5 + (0.4820172092)*((temperature-273.15)/100)^4 + (-0.9622795991)*((temperature-273.15)/100)^3 + (1.310697332)*((temperature-273.15)/100)^2 + (-0.7637881955)*((temperature-273.15)/100)^1 + (-21.41807298))*liquid_phase_pressure) + ((-0.7371328659)*((temperature-273.15)/100)^6 + (6.166202604)*((temperature-273.15)/100)^5 + (-22.58068775)*((temperature-273.15)/100)^4 + (45.30521055)*((temperature-273.15)/100)^3 + (-72.73828705)*((temperature-273.15)/100)^2 + (2.793367159)*((temperature-273.15)/100)^1 + (1004.251818))*exp((0.0150674946)*((temperature-273.15)/100)^6 + (-0.1304944109)*((temperature-273.15)/100)^5 + (0.4820172092)*((temperature-273.15)/100)^4 + (-0.9622795991)*((temperature-273.15)/100)^3 + (1.310697332)*((temperature-273.15)/100)^2 + (-0.7637881955)*((temperature-273.15)/100)^1 + (-21.41807298))*((0.000904049676)*((temperature-273.15)/100)^5 + (-0.006524720545)*((temperature-273.15)/100)^4 + (0.01928068837)*((temperature-273.15)/100)^3 + (-0.02886838797)*((temperature-273.15)/100)^2 + (0.02621394664)*((temperature-273.15)/100)^1 + (-0.007637881955))*liquid_phase_pressure</expression>
+                            </dvalue>
+                            <dvalue>
+                                <variable_name>liquid_phase_pressure</variable_name>
+                                <expression>((-0.7371328659)*((temperature-273.15)/100)^6 + (6.166202604)*((temperature-273.15)/100)^5 + (-22.58068775)*((temperature-273.15)/100)^4 + (45.30521055)*((temperature-273.15)/100)^3 + (-72.73828705)*((temperature-273.15)/100)^2 + (2.793367159)*((temperature-273.15)/100)^1 + (1004.251818))*exp((0.0150674946)*((temperature-273.15)/100)^6 + (-0.1304944109)*((temperature-273.15)/100)^5 + (0.4820172092)*((temperature-273.15)/100)^4 + (-0.9622795991)*((temperature-273.15)/100)^3 + (1.310697332)*((temperature-273.15)/100)^2 + (-0.7637881955)*((temperature-273.15)/100)^1 + (-21.41807298))</expression>
+                            </dvalue>
+                        </property>
+                        <property>
+                            <name>viscosity</name>
+                            <type>Function</type>
+                            <value>
+                                <expression>exp((0.0070024274)*((temperature-273.15)/100)^6 + (-0.0841573623)*((temperature-273.15)/100)^5 + (0.4142817398)*((temperature-273.15)/100)^4 + (-1.144754205)*((temperature-273.15)/100)^3 + (2.114814803)*((temperature-273.15)/100)^2 + (-3.111207612)*((temperature-273.15)/100)^1 + (-6.362297104))</expression>
+                            </value>
+                            <dvalue>
+                                <variable_name>temperature</variable_name>
+                                <expression>exp((0.0070024274)*((temperature-273.15)/100)^6 + (-0.0841573623)*((temperature-273.15)/100)^5 + (0.4142817398)*((temperature-273.15)/100)^4 + (-1.144754205)*((temperature-273.15)/100)^3 + (2.114814803)*((temperature-273.15)/100)^2 + (-3.111207612)*((temperature-273.15)/100)^1 + (-6.362297104))*((0.000420145644)*((temperature-273.15)/100)^5 + (-0.004207868115)*((temperature-273.15)/100)^4 + (0.01657126959)*((temperature-273.15)/100)^3 + (-0.03434262614)*((temperature-273.15)/100)^2 + (0.04229629606)*((temperature-273.15)/100)^1 + (-0.03111207612))</expression>
+                            </dvalue>
+                            <dvalue>
+                                <variable_name>liquid_phase_pressure</variable_name>
+                                <expression>0</expression>
+                            </dvalue>
+                        </property>
+                        <property>
+                            <name>specific_heat_capacity</name>
+                            <type>Function</type>
+                            <value>
+                                <expression>(12.96742413)*((temperature-273.15)/100)^8 + (-143.4599212)*((temperature-273.15)/100)^7 + (661.3126116)*((temperature-273.15)/100)^6 + (-1631.620816)*((temperature-273.15)/100)^5 + (2334.197113)*((temperature-273.15)/100)^4 + (-1948.192795)*((temperature-273.15)/100)^3 + (991.3234396)*((temperature-273.15)/100)^2 + (-263.4883542)*((temperature-273.15)/100)^1 + (4183.185637)</expression>
+                            </value>
+                            <dvalue>
+                                <variable_name>temperature</variable_name>
+                                <expression>(1.03739393)*((temperature-273.15)/100)^7 + (-10.04219449)*((temperature-273.15)/100)^6 + (39.6787567)*((temperature-273.15)/100)^5 + (-81.58104081)*((temperature-273.15)/100)^4 + (93.3678845)*((temperature-273.15)/100)^3 + (-58.44578385)*((temperature-273.15)/100)^2 + (19.82646879)*((temperature-273.15)/100)^1 + (-2.634883542)</expression>
+                            </dvalue>
+                            <dvalue>
+                                <variable_name>liquid_phase_pressure</variable_name>
+                                <expression>0</expression>
+                            </dvalue>
+                        </property>
+                        <property>
+                            <name>thermal_conductivity</name>
+                            <type>Constant</type>
+                            <value>0.6</value>
+                        </property>
+                        <property>
+                            <name>thermal_expansivity</name>
+                            <type>Function</type>
+                            <value>
+                                <expression>-((-0.04422797195)*((temperature-273.15)/100)^5 + (0.3083101302)*((temperature-273.15)/100)^4 + (-0.9032275099)*((temperature-273.15)/100)^3 + (1.359156316)*((temperature-273.15)/100)^2 + (-1.454765741)*((temperature-273.15)/100)^1 + (0.02793367159))/((-0.7371328659)*((temperature-273.15)/100)^6 + (6.166202604)*((temperature-273.15)/100)^5 + (-22.58068775)*((temperature-273.15)/100)^4 + (45.30521055)*((temperature-273.15)/100)^3 + (-72.73828705)*((temperature-273.15)/100)^2 + (2.793367159)*((temperature-273.15)/100)^1 + (1004.251818))</expression>
+                            </value>
+                            <dvalue>
+                                <variable_name>temperature</variable_name>
+                                <expression>0</expression>
+                            </dvalue>
+                            <dvalue>
+                                <variable_name>liquid_phase_pressure</variable_name>
+                                <expression>0</expression>
+                            </dvalue>
+                        </property>
+                    </properties>
+                </phase>
+                <phase>
+                    <type>Solid</type>
+                    <properties>
+                        <property>
+                            <name>density</name>
+                            <type>Constant</type>
+                            <value>2650</value>
+                        </property>
+                        <property>
+                            <name>thermal_conductivity</name>
+                            <type>Constant</type>
+                            <value>2.5</value>
+                        </property>
+                        <property>
+                            <name>specific_heat_capacity</name>
+                            <type>Constant</type>
+                            <value>850</value>
+                        </property>
+                        <property>
+                            <name>thermal_expansivity</name>
+                            <type>Constant</type>
+                            <value>8e-06</value>
+                        </property>
+                    </properties>
+                </phase>
+            </phases>
+            <properties>
+                <property>
+                    <!-- static fracture, w = w_ini = 1e-06 m, cubic law over the zone width 0.001 m:
+                         k_xx = 8.359e-17 m2 (along the fracture), k_yy = k_matrix -->
+                    <name>permeability</name>
+                    <type>Constant</type>
+                    <value>8.35911e-17 0 0 2.58e-19</value>
+                </property>
+                <property>
+                    <name>porosity</name>
+                    <type>Constant</type>
+                    <value>0.005</value>
+                </property>
+                <property>
+                    <name>biot_coefficient</name>
+                    <type>Constant</type>
+                    <value>1</value>
+                </property>
+                <property>
+                    <name>thermal_conductivity</name>
+                    <type>EffectiveThermalConductivityPorosityMixing</type>
+                </property>
+            </properties>
+        </medium>
+    </media>
+    <time_loop>
+        <processes>
+            <process ref="THM">
+                <nonlinear_solver>basic_newton</nonlinear_solver>
+                <convergence_criterion>
+                    <type>PerComponentDeltaX</type>
+                    <norm_type>NORM2</norm_type>
+                    <abstols>1e-3 1e1 1e-8 1e-8</abstols>
+                </convergence_criterion>
+                <time_discretization>
+                    <type>BackwardEuler</type>
+                </time_discretization>
+                <time_stepping>
+                    <type>FixedTimeStepping</type>
+                    <t_initial>0</t_initial>
+                    <t_end>5600</t_end>
+                    <timesteps>
+                        <!-- load ramp and hold 0 ... 2000 s -->
+                        <pair>
+                            <repeat>200</repeat>
+                            <delta_t>10</delta_t>
+                        </pair>
+                        <!-- injection ramp 2000 ... 2020 s -->
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>1</delta_t>
+                        </pair>
+                        <!-- constant injection 2020 ... 5600 s -->
+                        <pair>
+                            <repeat>716</repeat>
+                            <delta_t>5</delta_t>
+                        </pair>
+                    </timesteps>
+                </time_stepping>
+            </process>
+        </processes>
+        <outputs>
+            <output>
+                <type>VTK</type>
+                <prefix>HM3a-GW-A-T15_{:meshname}</prefix>
+                <meshes>
+                    <mesh>domain</mesh>
+                </meshes>
+                <timesteps>
+                    <pair>
+                        <repeat>1</repeat>
+                        <each_steps>100000</each_steps>
+                    </pair>
+                </timesteps>
+                <fixed_output_times>2000 2060 3800 5600</fixed_output_times>
+                <variables>
+                    <variable>temperature</variable>
+                    <variable>pressure</variable>
+                    <variable>displacement</variable>
+                    <variable>sigma</variable>
+                    <variable>epsilon</variable>
+                    <variable>darcy_velocity</variable>
+                </variables>
+                <suffix>_ts_{:timestep}_t_{:time}</suffix>
+            </output>
+            <output>
+                <type>VTK</type>
+                <prefix>HM3a-GW-A-T15_{:meshname}</prefix>
+                <meshes>
+                    <mesh>center</mesh>
+                    <mesh>probe_circle</mesh>
+                    <mesh>fracture_line</mesh>
+                </meshes>
+                <timesteps>
+                    <pair>
+                        <repeat>1</repeat>
+                        <each_steps>1</each_steps>
+                    </pair>
+                </timesteps>
+                <variables>
+                    <variable>temperature</variable>
+                    <variable>pressure</variable>
+                    <variable>displacement</variable>
+                    <variable>sigma</variable>
+                    <variable>epsilon</variable>
+                </variables>
+                <suffix>_ts_{:timestep}_t_{:time}</suffix>
+            </output>
+        </outputs>
+    </time_loop>
+    <parameters>
+        <parameter>
+            <name>E_rock</name>
+            <type>Constant</type>
+            <value>2.685e+10</value>
+        </parameter>
+        <parameter>
+            <name>nu_rock</name>
+            <type>Constant</type>
+            <value>0.27</value>
+        </parameter>
+        <parameter>
+            <!-- E_1 (x, along the fracture), E_2 (y, normal) = k_n a, E_3 (z) -->
+            <name>E_frac</name>
+            <type>Constant</type>
+            <values>2.685e+10 1e+08 2.685e+10</values>
+        </parameter>
+        <parameter>
+            <!-- G_12 = k_t a, G_23 = k_t a, G_13 = E/(2(1+nu)) -->
+            <name>G_frac</name>
+            <type>Constant</type>
+            <values>5e+07 5e+07 1.05709e+10</values>
+        </parameter>
+        <parameter>
+            <!-- nu_12, nu_23, nu_13 -->
+            <name>nu_frac</name>
+            <type>Constant</type>
+            <values>0 0 0.27</values>
+        </parameter>
+        <parameter>
+            <name>T0</name>
+            <type>Constant</type>
+            <value>288.15</value>
+        </parameter>
+        <parameter>
+            <name>u0</name>
+            <type>Constant</type>
+            <values>0 0</values>
+        </parameter>
+        <parameter>
+            <name>zero</name>
+            <type>Constant</type>
+            <value>0</value>
+        </parameter>
+        <parameter>
+            <name>T_inj</name>
+            <type>Constant</type>
+            <value>288.15</value>
+        </parameter>
+        <parameter>
+            <name>Q_inj</name>
+            <type>Function</type>
+            <!-- spec v3 Sect. 7.2: Q_m = 999.1 * Q2D = 8.326e-06 kg/s per m; linear ramp 2000-2020 s -->
+            <expression>(t &lt;= 2000) ? 0 : ((t &lt; 2020) ? 8.32583e-06*(t-2000)/20 : 8.32583e-06)</expression>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_1</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_PEE_1_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_1_target</name>
+            <type>Constant</type>
+            <value>1e+07</value>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_2</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_PEE_2_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_2_target</name>
+            <type>Constant</type>
+            <value>6.64e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_3</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_PEE_3_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_3_target</name>
+            <type>Constant</type>
+            <value>4.46e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_4</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_PEE_4_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_4_target</name>
+            <type>Constant</type>
+            <value>1.17e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_5</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_PEE_5_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_5_target</name>
+            <type>Constant</type>
+            <value>1e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_6</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_PEE_6_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_6_target</name>
+            <type>Constant</type>
+            <value>3.82e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_7</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_PEE_7_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_7_target</name>
+            <type>Constant</type>
+            <value>7.8e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_8</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_PEE_8_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_PEE_8_target</name>
+            <type>Constant</type>
+            <value>9.95e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_1</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_DSS_1_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_1_target</name>
+            <type>Constant</type>
+            <value>8.32e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_2</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_DSS_2_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_2_target</name>
+            <type>Constant</type>
+            <value>5.55e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_3</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_DSS_3_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_3_target</name>
+            <type>Constant</type>
+            <value>2.815e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_4</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_DSS_4_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_4_target</name>
+            <type>Constant</type>
+            <value>1.085e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_5</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_DSS_5_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_5_target</name>
+            <type>Constant</type>
+            <value>2.41e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_6</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_DSS_6_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_6_target</name>
+            <type>Constant</type>
+            <value>5.81e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_7</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_DSS_7_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_7_target</name>
+            <type>Constant</type>
+            <value>8.875e+06</value>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_8</name>
+            <type>CurveScaled</type>
+            <curve>load_ramp</curve>
+            <parameter>sigma_DSS_8_target</parameter>
+        </parameter>
+        <parameter>
+            <name>sigma_DSS_8_target</name>
+            <type>Constant</type>
+            <value>9.975e+06</value>
+        </parameter>
+    </parameters>
+    <curves>
+        <curve>
+            <name>load_ramp</name>
+            <coords>0 1800 5600</coords>
+            <values>0 1 1</values>
+        </curve>
+    </curves>
+    <process_variables>
+        <process_variable>
+            <name>temperature</name>
+            <components>1</components>
+            <order>1</order>
+            <initial_condition>T0</initial_condition>
+            <!-- adiabatic outer perimeter (no BC); inlet: Q_T = Q_m(t) c_w (T_in - T_w) (spec v3, Eq. 4) -->
+            <source_terms>
+                <source_term>
+                    <mesh>center</mesh>
+                    <type>Python</type>
+                    <source_term_object>inlet_heat</source_term_object>
+                </source_term>
+            </source_terms>
+        </process_variable>
+        <process_variable>
+            <name>pressure</name>
+            <components>1</components>
+            <order>1</order>
+            <initial_condition>zero</initial_condition>
+            <boundary_conditions>
+                <boundary_condition>
+                    <mesh>outer_boundary</mesh>
+                    <type>Dirichlet</type>
+                    <parameter>zero</parameter>
+                </boundary_condition>
+            </boundary_conditions>
+            <source_terms>
+                <source_term>
+                    <mesh>center</mesh>
+                    <type>Nodal</type>
+                    <parameter>Q_inj</parameter>
+                </source_term>
+            </source_terms>
+        </process_variable>
+        <process_variable>
+            <name>displacement</name>
+            <components>2</components>
+            <order>2</order>
+            <initial_condition>u0</initial_condition>
+            <boundary_conditions>
+                <boundary_condition>
+                    <mesh>fix_bottom</mesh>
+                    <type>Dirichlet</type>
+                    <component>0</component>
+                    <parameter>zero</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>fix_bottom</mesh>
+                    <type>Dirichlet</type>
+                    <component>1</component>
+                    <parameter>zero</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>fix_left</mesh>
+                    <type>Dirichlet</type>
+                    <component>1</component>
+                    <parameter>zero</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>PEE_1</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_PEE_1</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>PEE_2</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_PEE_2</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>PEE_3</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_PEE_3</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>PEE_4</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_PEE_4</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>PEE_5</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_PEE_5</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>PEE_6</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_PEE_6</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>PEE_7</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_PEE_7</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>PEE_8</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_PEE_8</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>DSS_1</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_DSS_1</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>DSS_2</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_DSS_2</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>DSS_3</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_DSS_3</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>DSS_4</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_DSS_4</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>DSS_5</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_DSS_5</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>DSS_6</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_DSS_6</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>DSS_7</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_DSS_7</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>DSS_8</mesh>
+                    <type>NormalTraction</type>
+                    <parameter>sigma_DSS_8</parameter>
+                </boundary_condition>
+            </boundary_conditions>
+        </process_variable>
+    </process_variables>
+    <nonlinear_solvers>
+        <nonlinear_solver>
+            <name>basic_newton</name>
+            <type>Newton</type>
+            <max_iter>20</max_iter>
+            <linear_solver>general_linear_solver</linear_solver>
+        </nonlinear_solver>
+    </nonlinear_solvers>
+    <linear_solvers>
+        <linear_solver>
+            <name>general_linear_solver</name>
+            <eigen>
+                <solver_type>SparseLU</solver_type>
+                <scaling>true</scaling>
+            </eigen>
+        </linear_solver>
+    </linear_solvers>
+</OpenGeoSysProject>

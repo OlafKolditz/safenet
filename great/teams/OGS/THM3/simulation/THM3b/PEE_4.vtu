@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="0.1" byte_order="LittleEndian" compressor="vtkZLibDataCompressor">
+<!--This file was created by meshio v5.3.5-->
+<UnstructuredGrid>
+<Piece NumberOfPoints="66" NumberOfCells="32">
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="binary">
+AQAAAACAAAAwBgAANwMAAA==eJxF030sFHAYwHHaVaZGNnG11TCaZIWlWqNnRJqwJOt2sZpVKlZq3mbLy6JsR61od5yXu87b6YVbkkKPWV421RnV9M4SMuZilpS0eer5/f78/vFsz7PPTxmc65feVgvPSzf0feh/iGb/3p3fe8O1o0oYqOuQXBlu4q6ljm+pw/9eSHPwJc3hfjYlPHj8XREUXW/+6tch5qDrn+VVPWqYTLlgUuhEt1c5pesel4Ktoiw1NkN0N/+R74aKclB9PGM9IBPdvS4o6WCnBpyPrLk8tE30Gr2Lg6ZJC6vysj9dlYi+WJ9i7aG/DRMqizPGN4+451+V5YwpdVBi2V7ZUiX6529npw3ZFTD5ISjicKLoCUb3ucTzlaBUu8WpQfSBgcC49bIq2GJIdlRaiF5p6I1U7KmGwyaP4RBjI/fzW8p/1jvVgOLEC3l7gegZb1P7EiV6KEzRnFyIFH1xJkLV9kUP0rTgDRI70aekWTGFQyoIlL+P8Xot9p1/2jVU0l8M5g220w0Nonf7+6oW20ugde+O0K4bomf6dmkVdWUws/LJSHy86FFZ5p65IRoI00Wf0weIfmgk99l90ELjro7ezPWiZ9zbmufoeRv0AdKdPybFHaT7ah90O+ig6ZJqhQ2KrmmxLsyzqoDMTq/BvnzRu8NcGiPnK8DGx1LjJxfdJ7jh1erhSpDHL0TFOIs+8+vVp+KeKqhpczm9e0Lc50GS9/xYfTX8dg0PMRpErzfJcwYLaiBubfKLTUmizxV8XBeXqAdZj+PYvh2iy06VXbt4qBbmnYd6vWfFfwkl56gm5+y/lpzjFDnnbkbO0Y6cc7cl51hMzrlLyTm6knPut8g5WpFz7hPkHE3knHsaOUcNOeduJOdoIufco8k5qsk59x5yjlvJOfc8co5HyTn3I+Qcb5Bz7rHkHNXknPsoOceN5Jx7JznH/eSc+zg5x2XknHs1Occ2cs79GDnHWXLO/QA5x3Byzn0XOcdmcs79IjnHu+Sc+2LgknNsJefcb5JzvEzOudeRc7Qn59y3k3OMIufcB8k53iXnwgM5R8nmJefcy8g5JpBz7u/IOR4n59yDyDmauSw55/4Xsro4IA==
+</DataArray>
+</Points>
+<Cells>
+<DataArray type="Int64" Name="connectivity" format="binary">
+AQAAAACAAAAAAwAAjAAAAA==eJxdx0d2AQAAAFFEiOhB9E70Lole7n8pC2Mzs/lvgoFnYczp3zGvj2BBH8Vv/QcW9TEs6T+xrI9jRZ/Aqj6JNX0K6/o0NvQZbOqz2NJ/YVv/qoMh7OJa38ONvo9b/Q/+6gf4px/iv36EO/0Y9/oJHvRTPOpneNLP8axf4EW/xKt+hTf9G97xAYFUC30=
+</DataArray>
+<DataArray type="Int64" Name="offsets" format="binary">
+AQAAAACAAAAAAQAATgAAAA==eJwtxdEGgwAAAMCIiIiIiIgYETFGRMQYETEiov//ih66e7kweESOnTh15tyFS1eu3fjl1p17v/3x4NGTZ3/98+LVm//effj05RsyHgYx
+</DataArray>
+<DataArray type="Int64" Name="types" format="binary">
+AQAAAACAAAAAAQAADwAAAA==eJwTZYAA0RFKAwBbjwKh
+</DataArray>
+</Cells>
+<PointData>
+<DataArray type="UInt64" Name="bulk_node_ids" format="binary">
+AQAAAACAAAAQAgAAgQAAAA==eJwtxclWQQEAAFDsHTvH/2ZOIvOQ6n9SIfOYIcNXWLx7NzcaCsQcd8Kf4eC+v/ztHw889Mi/HnviqWeee+GlV1574613/vPeBx998r/Pvvjqmx8iwUmnnHbGWeec96MLfnLRzy657BdXXHXNdTfcdMttd9z1q3t+87s/fAcU6yzb
+</DataArray>
+</PointData>
+<CellData>
+<DataArray type="UInt64" Name="bulk_element_ids" format="binary">
+AQAAAACAAAAAAQAAYwAAAA==eJwtyqEKg2AYhlHBWURmMtgt2gxexMKKTbDsIma3eXViGIjgnSwo6PnL4fnev3gE18ui2163+q0D3emVXyb2QW8subNi6v+oFzaM7ZOeeYS3uT1xf+la/5jzaf/oP08tMgzW
+</DataArray>
+</CellData>
+</Piece>
+</UnstructuredGrid>
+</VTKFile>
