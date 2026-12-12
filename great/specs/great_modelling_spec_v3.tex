@@ -37,7 +37,7 @@ Mostafa Mollaali$^{3,4}$, Olaf Kolditz$^{4,5}$\\[2ex]
 \small $^{3}$Technische Universit\"at Bergakademie Freiberg (TUBAF), Germany\\
 \small $^{4}$Helmholtz Centre for Environmental Research -- UFZ, Leipzig, Germany\\
 \small $^{5}$Technische Universit\"at Dresden, Germany}
-\date{Version 3 -- 9 December 2026}
+\date{Version 3 -- 9 December 2026, updated 12 December 2026}
 
 \begin{document}
 \maketitle
@@ -154,6 +154,13 @@ open items of version~2 (Section~\ref{sec:responses}). The changes to the specif
         condition at the fracture ends; a high $G_c$ suppresses fracturing in
         cases without propagation.
   \item THM4 initial crack at $\theta=\ang{45}$ (HM3c orientation).
+  \item Benchmark concept (Fig.~\ref{fig:concept}) redrawn: THM5 added, M1
+        loading aligned with Load~A.
+  \item Angle convention of~\cite{Mollaali2026} agreed for all teams; the
+        laboratory convention is no longer shown (Section~\ref{sec:angles}).
+  \item Material parameters given per phase (solid, porous medium, fracture);
+        bulk thermal properties derived from the phase values, for Scenario~I
+        with back-calculated solid values (Table~\ref{tab:params}).
   \item Gneiss tensile strength \SI{16.8}{MPa}; water thermal conductivity
         0.6\,W\,m$^{-1}$\,K$^{-1}$ also at \SI{300}{\celsius}; water density
         from IAPWS-IF97 at all temperatures for teams with variable density.
@@ -184,9 +191,13 @@ control of this run is \texttt{HM3b-GW-A-T15}.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.6\textwidth]{great-benchmarking-thm.png}
+\includegraphics[width=0.85\textwidth]{fig_benchmark_concept.pdf}
 \caption{GREAT cell benchmark concept: M (grey), HM (blue, fluid injection) and
-THM (red boundary, heating) for intact, fractured and networked samples.}
+THM (red boundary, thermal process) for intact, fractured and networked samples
+and for fracture propagation from the central borehole (THM5). In M1 the normal
+stress $\sigma_n$ is aligned with Load~A (maximum load on PEE~1 and~1a,
+$\theta=\ang{0}$ and \ang{180}); the curved arrows indicate the clockwise
+rotation to Loads E, B, F and C.}
 \label{fig:concept}
 \end{figure}
 
@@ -286,40 +297,22 @@ in Scenario~II; their coordinates are the same.
 
 \subsection{Angle convention}
 \label{sec:angles}
-This specification keeps its original angle convention (Fig.~\ref{fig:angles}a):
-$\theta$ is measured counter-clockwise from the $+x$ axis, PEE~1 is centred at
-$\theta=\ang{0}$ and the PEEs are numbered clockwise. The monitoring points
-P0, P90, P180 and P270 of~\cite{Pan2026} (Table~10 there) are given in the same
-convention, e.g.\ P0 $=(+0.065,\,0)$\,m.
-
-The laboratory schematic of the GREAT cell (Fig.~3 of~\cite{Pan2026}) uses a
-different convention (Fig.~\ref{fig:angles}b): the angle $\varphi$ is measured
-clockwise from the top of the drawing, with PEE~2 at $\varphi=\ang{0}$ and
-PEE~1 at $\varphi=\ang{337.5}$. Both conventions describe the same PEE
-arrangement; they differ in the zero direction and the sense of rotation:
-\begin{equation}
-  \varphi = (-\theta - \ang{22.5}) \bmod \ang{360}, \qquad
-  \theta = (-\varphi - \ang{22.5}) \bmod \ang{360}.
-\end{equation}
-Fig.~\ref{fig:angles}b is for explanation only. Profiles plotted against
-$\varphi$ instead of $\theta$ appear mirrored and shifted by \ang{22.5},
-which corresponds to one PEE spacing and to the difference between Load~A and
-Load~E. All inputs and outputs of this specification use $\theta$.
+All teams use the angle convention of Fig.~\ref{fig:angles}, which is also used
+in the HM benchmark publication~\cite{Mollaali2026} and was agreed with the CAS
+team: $\theta$ is measured counter-clockwise from the $+x$ axis, PEE~1 is
+centred at $\theta=\ang{0}$ and the PEEs are numbered clockwise. The monitoring
+points P0, P90, P180 and P270 (Table~\ref{tab:points-II}) are given in the same
+convention, e.g.\ P0 $=(+0.065,\,0)$\,m. All inputs and outputs of this
+specification use $\theta$.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{fig_angle_conventions.pdf}
-\caption{Angle conventions. (a) Convention of this specification (used for
-all inputs and outputs), with the monitoring points P0--P270 on the probe
-circle. (b) Convention of the laboratory schematic in~\cite{Pan2026}, Fig.~3,
-for explanation only. Both panels show the same PEE arrangement; (b) is drawn
-with PEE~2 at the top, as in the laboratory schematic.}
+\includegraphics[width=0.5\textwidth]{fig_angle_convention.pdf}
+\caption{Angle convention: $\theta$ counter-clockwise from $+x$, PEE~1 at
+$\theta=\ang{0}$, PEEs numbered clockwise; monitoring points P0--P270 on the
+probe circle.}
 \label{fig:angles}
 \end{figure}
-
-Note: in Fig.~3 of~\cite{Pan2026} the labels 2A and 3A appear swapped; with
-diametrically opposite pairs, 2A lies at $\varphi=\ang{180}$ and 3A at
-$\varphi=\ang{202.5}$, as drawn in Fig.~\ref{fig:angles}b.
 
 % ---------------------------------------------------------------
 \section{Mesh}
@@ -344,63 +337,76 @@ The mesh is the team's choice, but it must resolve four features: the sheath
 \label{sec:materials}
 % ---------------------------------------------------------------
 All materials are linear elastic and isotropic, and mechanical properties do
-not depend on temperature. Table~\ref{tab:params} lists the rock and sheath
-parameters, Table~\ref{tab:water} the water parameters. Both tables compare
-version~1 of this specification (Scenario~I, rock values from Table~1
-of~\cite{Mollaali2026}, hydraulic and thermal values from the reference TH
-model) with the THM proposal of~\cite{Pan2026} (Tables~2, 4, 6 and~7 there),
-which defines Scenario~II. Where a value differs between the two sources, the
-row gives both and is marked \incons; parameters added from~\cite{Pan2026} are
-marked \added. Values marked ``I'' and ``II'' apply to Scenario~I and~II only.
+not depend on temperature. The parameters are given per phase: properties of the
+solid phase (grains), properties of the porous medium as a whole (bulk, drained
+skeleton), and fracture properties (Table~\ref{tab:params}); the water phase is
+given in Table~\ref{tab:water}. All bulk thermal properties are derived from the
+phase-specific values; each team may use its own mixing rule, the reference is
+porosity-weighted averaging:
+\begin{equation}
+  (\rho c)_\mathrm{eff} = \phi\,(\rho c)_f + (1-\phi)\,\rho_s c_s, \qquad
+  \lambda_\mathrm{eff} = \phi\,\lambda_f + (1-\phi)\,\lambda_s .
+  \label{eq:mixing}
+\end{equation}
+The tables compare version~1 of this specification (Scenario~I, rock values
+from Table~1 of~\cite{Mollaali2026}, hydraulic and thermal values from the
+reference TH model) with the THM proposal of~\cite{Pan2026} (Tables~2, 4, 6
+and~7 there), which defines Scenario~II. Rows marked (I) or (II) apply to one
+scenario only; \incons\ marks values that differ between the scenarios.
 
 \begin{table}[htbp]
 \centering
-\caption{Rock and sheath parameters. \incons: inconsistent between
-version~1 and~\cite{Pan2026}; \added: added from~\cite{Pan2026}; (I), (II):
-applies to Scenario~I or~II only.}
+\caption{Rock and sheath parameters per phase. (I), (II): applies to
+Scenario~I or~II only; \incons: value differs between the scenarios.}
 \label{tab:params}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} l *{3}{>{\centering\arraybackslash}p{1.55cm}} L@{}}
 \toprule
 Parameter & Unit & Greywacke & Gneiss & Sheath (I) & Remark \\
 \midrule
-\multicolumn{6}{@{}l}{\textit{Mechanical}} \\
-Young's modulus $E$          & GPa           & 26.85 & 83.9 & 0.1 & Consistent; Gneiss alt.\ 57.1 for sensitivity \\
-Poisson's ratio $\nu$        & --            & 0.27  & 0.21 & 0.4 & Consistent; Gneiss alt.\ 0.19 \\
-Solid density $\rho_s$       & kg\,m$^{-3}$  & 2650  & 2750 & 1200 & Consistent \\
-Tensile strength\added       & MPa           & 16.67--17.01 & 16.8 & -- & As in~\cite{Mollaali2026}; value 6.2 of~\cite{Pan2026} dropped (v3) \\
-Fracture energy $G_c$\added  & N\,m$^{-1}$   & 30  & 50  & -- & Phase-field models \\
-Normal stiffness $k_n$\added & GPa\,m$^{-1}$ & 100 & 200 & -- & Interface and contact models \\
-Shear stiffness $k_t$\added  & GPa\,m$^{-1}$ & 50  & 100 & -- & Interface and contact models \\
+\multicolumn{6}{@{}l}{\textit{Solid phase (grains)}} \\
+Density $\rho_s$                 & kg\,m$^{-3}$ & 2650 & 2750 & 1200 & \\
+Thermal conductivity $\lambda_s$ (I)\incons & W\,m$^{-1}$\,K$^{-1}$ & 2.811 & 2.802 & 2.811 & Back-calculated from the bulk values of version~1 (see below) \\
+Thermal conductivity $\lambda_s$ (II)\incons & W\,m$^{-1}$\,K$^{-1}$ & 2.50 & 3.00 & -- & \cite{Pan2026}, first-round proposal \\
+Specific heat $c_s$ (I)\incons   & J\,kg$^{-1}$\,K$^{-1}$ & 801.0 & 774.9 & 1768.9 & Back-calculated from the bulk values of version~1 \\
+Specific heat $c_s$ (II)\incons  & J\,kg$^{-1}$\,K$^{-1}$ & 850 & 800 & -- & \cite{Pan2026}; $\rho_s c_s=\num{2.2525e6}$ / \num{2.2e6}\,J\,m$^{-3}$\,K$^{-1}$ \\
+Linear thermal expansion $\alpha_T$ (I) & K$^{-1}$ & \num{8e-6} & \num{8e-6}\incons & \num{8e-6} & \\
+Linear thermal expansion $\alpha_T$ (II) & K$^{-1}$ & \num{8e-6} & \num{7e-6}\incons & -- & Gneiss: laboratory measurement pending \\
 \midrule
-\multicolumn{6}{@{}l}{\textit{Hydraulic}} \\
-Porosity $\phi$              & --    & 0.005 & 0.001 & as rock & Consistent \\
-Biot coefficient $\alpha_B$  & --    & 0.8   & 0.6   & 0 & Consistent \\
-Permeability $k$ (I)\incons  & m$^2$ & \num{1.409e-14} & \num{1.409e-14} & as rock & From the STIMTEC-calibrated TH model; sheath in~\cite{Mollaali2026}: \num{1e-19} \\
-Permeability $k$ (II)\incons & m$^2$ & \num{2.58e-19} & \num{1e-19} & -- & Gneiss range \num{1e-18} to $<$\num{1e-19}; five orders of magnitude below (I) \\
+\multicolumn{6}{@{}l}{\textit{Porous medium (bulk)}} \\
+Young's modulus $E$ (drained)    & GPa   & 26.85 & 83.9 & 0.1 & Gneiss alt.\ 57.1 for sensitivity \\
+Poisson's ratio $\nu$ (drained)  & --    & 0.27  & 0.21 & 0.4 & Gneiss alt.\ 0.19 \\
+Porosity $\phi$                  & --    & 0.005 & 0.001 & as rock & \\
+Biot coefficient $\alpha_B$      & --    & 0.8   & 0.6   & 0 & \\
+Permeability $k$ (I)\incons      & m$^2$ & \num{1.409e-14} & \num{1.409e-14} & as rock & STIMTEC-calibrated TH model; sheath in~\cite{Mollaali2026}: \num{1e-19} \\
+Permeability $k$ (II)\incons     & m$^2$ & \num{2.58e-19} & \num{1e-19} & -- & Gneiss range \num{1e-18} to $<$\num{1e-19} \\
+Thermal conductivity $\lambda_\mathrm{eff}$ (I) & W\,m$^{-1}$\,K$^{-1}$ & 2.8 & 2.8 & 2.8 & Derived, Eq.~\eqref{eq:mixing}; values of version~1 \\
+Thermal conductivity $\lambda_\mathrm{eff}$ (II) & W\,m$^{-1}$\,K$^{-1}$ & 2.49 & 3.00 & -- & Derived, Eq.~\eqref{eq:mixing} \\
+Heat capacity $(\rho c)_\mathrm{eff}$ (I) & J\,m$^{-3}$\,K$^{-1}$ & \num{2.133e6} & \num{2.133e6} & \num{2.133e6} & Derived; values of version~1 ($2700\times790$) \\
+Heat capacity $(\rho c)_\mathrm{eff}$ (II) & J\,m$^{-3}$\,K$^{-1}$ & \num{2.262e6} & \num{2.202e6} & -- & Derived with water at \SI{300}{\celsius}, \SI{9}{MPa} \\
 \midrule
-\multicolumn{6}{@{}l}{\textit{Thermal}} \\
-Bulk thermal conductivity $\lambda$ (I)\incons & W\,m$^{-1}$\,K$^{-1}$ & 2.8 & 2.8 & 2.8 & (I) prescribes bulk values \\
-Solid thermal conductivity $\lambda_s$ (II)\incons & W\,m$^{-1}$\,K$^{-1}$ & 2.50 & 3.00 & -- & (II) prescribes solid values; bulk from Eq.~\eqref{eq:mixing} \\
-Bulk heat capacity $\rho c$ (I)\incons & J\,m$^{-3}$\,K$^{-1}$ & \num{2.133e6} & \num{2.133e6} & \num{2.133e6} & $2700\times790$; not based on $\rho_s$ \\
-Solid specific heat $c_s$ (II)\incons & J\,kg$^{-1}$\,K$^{-1}$ & 850 & 800 & -- & $\rho_s c_s=\num{2.2525e6}$ / \num{2.2e6} J\,m$^{-3}$\,K$^{-1}$ \\
-Linear thermal expansion $\alpha_T$ (I)\incons & K$^{-1}$ & \num{8e-6} & \num{8e-6} & \num{8e-6} & Gneiss differs between (I) and (II) \\
-Linear thermal expansion $\alpha_T$ (II)\incons & K$^{-1}$ & \num{8e-6} & \num{7e-6} & -- & \\
-Reference temperature $T_\mathrm{ref}$\added & \si{\celsius} & (I) 20, (II) 300 & (I) 20, (II) 300 & 20 & $T_\mathrm{ref}=T_0$: no initial thermal stress \\
+\multicolumn{6}{@{}l}{\textit{Fracture}} \\
+Tensile strength                 & MPa           & 16.67--17.01 & 16.8 & -- & As in~\cite{Mollaali2026} \\
+Fracture energy $G_c$            & N\,m$^{-1}$   & 30  & 50  & 0.1 & Phase-field models \\
+Normal stiffness $k_n$           & GPa\,m$^{-1}$ & 100 & 200 & -- & Interface and contact models \\
+Shear stiffness $k_t$            & GPa\,m$^{-1}$ & 50  & 100 & -- & Interface and contact models \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Reference state}} \\
+Reference temperature $T_\mathrm{ref}$ & \si{\celsius} & (I) 20, (II) 300 & (I) 20, (II) 300 & 20 & $T_\mathrm{ref}=T_0$: no initial thermal stress \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-In Scenario~II the bulk properties follow from porosity-weighted averaging of
-solid and water values~\cite{Pan2026}:
-\begin{equation}
-  (\rho c)_\mathrm{eff} = \phi\,(\rho c)_f + (1-\phi)\,\rho_s c_s, \qquad
-  \lambda_\mathrm{eff} = \phi\,\lambda_f + (1-\phi)\,\lambda_s .
-  \label{eq:mixing}
-\end{equation}
-In Scenario~I bulk $\lambda$ and $\rho c$ are prescribed; teams back-calculate
-solid values for their own mixing rule. Storage follows in both scenarios from
-$\phi$, $\alpha_B$, the water compressibility and the elasticity.
+For Scenario~I the solid thermal properties are back-calculated with
+Eq.~\eqref{eq:mixing} from the bulk values of version~1
+($\lambda_\mathrm{eff}=\SI{2.8}{W\,m^{-1}\,K^{-1}}$,
+$(\rho c)_\mathrm{eff}=2700\times\SI{790}{J\,m^{-3}\,K^{-1}}$) and the water
+values of Scenario~I ($\lambda_f=0.6$, $\rho_f c_f=1000\times4180$), so the
+bulk behaviour of Scenario~I is unchanged. The sheath has the same bulk thermal
+properties as the rock. For Scenario~II the bulk values depend on temperature
+through the water properties; the values given are for $T_0=\SI{300}{\celsius}$.
+Storage follows in both scenarios from $\phi$, $\alpha_B$, the water
+compressibility and the elasticity.
 
 \subsection{Fracture and numerical parameters}
 \label{sec:fracture}
@@ -721,7 +727,7 @@ required for every THM run and for its isothermal HM control.
 
 \textbf{Monitoring points.} Temperature, pore pressure and volumetric strain are
 recorded at four points on the probe circle $r_p=\SI{0.065}{m}$
-(Table~\ref{tab:points-II}, Fig.~\ref{fig:angles}a). Temperature and pressure
+(Table~\ref{tab:points-II}, Fig.~\ref{fig:angles}). Temperature and pressure
 histories must use the same probe circle, coordinate system and interpolation
 rule as the volumetric strain.
 
@@ -917,7 +923,7 @@ Scenario~I fractured cases & -- & \open \\
 \multicolumn{3}{@{}l}{\textit{Material and fracture parameters}} \\
 Gneiss tensile strength & Adopt 16.8\,MPa of the HM benchmark & \done\ 16.8\,MPa (Table~\ref{tab:params}) \\
 Gneiss thermal expansion & Values in both scenarios are estimates; measure in the laboratory & \open\ Laboratory measurement \\
-Scenario~I thermal properties & Specify solid-phase properties; each team derives bulk values with its own mixing rule & \open\ Decision needed: Scenario~I is kept unchanged so far (bulk values) \\
+Scenario~I thermal properties & Specify solid-phase properties; each team derives bulk values with its own mixing rule & \done\ Agreed: phase-specific values for both scenarios; Scenario~I solid values back-calculated (Table~\ref{tab:params}) \\
 Scenario~II thermal properties (first-round proposals) & -- & \open\ Replace by measurements when available \\
 Water conductivity at \SI{300}{\celsius} & Keep 0.6\,W\,m$^{-1}$\,K$^{-1}$ constant; conductivity varies less with temperature than the other properties & \done\ 0.6 (Table~\ref{tab:water}) \\
 Water compressibility and thermal expansion & IF97 density at all temperatures and pressures; zero values below \SI{100}{\celsius} only for teams with constant density & \done\ Clarified (Table~\ref{tab:water}) \\
@@ -934,7 +940,7 @@ Scenario~I rate per metre & -- & \open \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Outputs and verification}} \\
 Output formats & -- & \open \\
-Angle convention & All teams use the laboratory convention (clockwise from the top, PEE~2 at \ang{0}) & \open\ Conflicts with the decision to keep $\theta$ (Section~\ref{sec:angles}); decision needed \\
+Angle convention & First recommended the laboratory convention (clockwise from the top, PEE~2 at \ang{0}); later agreed to the convention of~\cite{Mollaali2026} & \done\ $\theta$ of Fig.~\ref{fig:angles} (Section~\ref{sec:angles}) \\
 Scenario~II verification & Simple benchmark: saturated isothermal rectangle with injection along one boundary at prescribed $T$ and $p$; THM2 agreement as minimum requirement & \open\ Proposal recorded (Section~\ref{sec:verification}); to be defined \\
 OGS web benchmark (HM2a) & -- & \open \\
 Comparison with experiments & Make GREAT cell temperature measurements available & \open\ Request to the experimental team \\
@@ -952,14 +958,6 @@ Bibliographic details of~\cite{Mollaali2026} & -- & \open \\
 
 \paragraph{Decisions needed}
 \begin{itemize}[label=\open]
-  \item Angle convention: the CAS team recommends the laboratory convention of
-        Fig.~\ref{fig:angles}b for all teams; this specification uses $\theta$
-        (Fig.~\ref{fig:angles}a). Until decided, all inputs and outputs remain
-        in $\theta$, and results in the laboratory convention are converted with
-        $\theta = (-\varphi - \ang{22.5}) \bmod \ang{360}$.
-  \item Scenario~I thermal properties: keep the bulk values of version~1 or
-        specify solid values (as recommended by CAS) and let teams apply their
-        own mixing rule.
   \item Injection rates for THM4 and THM5 (higher than $Q_\mathrm{2D}$; for
         orientation, HM3c and HM3d used \SI{5e-8}{} and
         \SI{3.75e-7}{m^3\,s^{-1}} per m).
