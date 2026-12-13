@@ -37,7 +37,7 @@ Mostafa Mollaali$^{3,4}$, Olaf Kolditz$^{4,5}$\\[2ex]
 \small $^{3}$Technische Universit\"at Bergakademie Freiberg (TUBAF), Germany\\
 \small $^{4}$Helmholtz Centre for Environmental Research -- UFZ, Leipzig, Germany\\
 \small $^{5}$Technische Universit\"at Dresden, Germany}
-\date{Version 3 -- 9 December 2026, updated 12 December 2026}
+\date{Version 3 -- 9 December 2026, updated 13 December 2026}
 
 \begin{document}
 \maketitle
@@ -164,6 +164,11 @@ open items of version~2 (Section~\ref{sec:responses}). The changes to the specif
   \item Gneiss tensile strength \SI{16.8}{MPa}; water thermal conductivity
         0.6\,W\,m$^{-1}$\,K$^{-1}$ also at \SI{300}{\celsius}; water density
         from IAPWS-IF97 at all temperatures for teams with variable density.
+  \item Mesh (Section~\ref{sec:mesh}, Fig.~\ref{fig:mesh}): the reference mesh
+        with the injection point is shown, and two reference meshes with an
+        injection borehole of radius \SI{0.002}{m} are added: (b) borehole
+        meshed, for distributed source terms; (c) open borehole without sheath
+        and without refinement at the outer boundary.
   \item Section~\ref{sec:open} now lists the modelling choices reported by the
         CAS team, the responses to all open items, and the items that remain
         open.
@@ -277,7 +282,7 @@ Item & Specification \\
 \midrule
 Rock               & Scenario~I: $r \le \SI{0.097}{m}$ (material 0). Scenario~II: $r \le \SI{0.100}{m}$ (material 0) \\
 Sheath             & Scenario~I only: $\SI{0.097}{m} < r \le \SI{0.100}{m}$ (material 1) \\
-Centre point       & $(0,0)$; injection point (THM2), borehole not resolved \\
+Centre point       & $(0,0)$; injection point (THM2). Mesh~(a): centre node; mesh~(b): disc $r\le\SI{0.002}{m}$ for a distributed source; mesh~(c): open borehole $r=\SI{0.002}{m}$ (Section~\ref{sec:mesh}) \\
 Probe circle       & $r=\SI{0.065}{m}$; volumetric strain output \\
 PEE arcs           & 16 arcs of \ang{18} on $r=\SI{0.100}{m}$. PEE $i$ centred at $\theta=-(i-1)\cdot\ang{22.5}$ ($i=1\ldots8$, clockwise from $+x$); PEE $i$a opposite, at $+\ang{180}$ \\
 DSS arcs           & 16 arcs of \ang{4.5} between the PEEs. DSS $i$ lies between PEE $i$ and PEE $i+1$; DSS~8 between PEE~8 and PEE~1a \\
@@ -319,18 +324,83 @@ probe circle.}
 \label{sec:mesh}
 % ---------------------------------------------------------------
 The mesh is the team's choice, but it must resolve four features: the sheath
-(Scenario~I), the PEE/DSS arc ends, the probe circle and the centre point.
+(Scenario~I), the PEE/DSS arc ends, the probe circle and the injection point
+or borehole.
 \begin{itemize}
   \item PEE/DSS arc ends and the two fixed points must be mesh nodes.
   \item The probe circle should be embedded as mesh edges, or outputs
         interpolated onto it at $\le\ang{1}$ spacing.
   \item Scenario~I: at least two element layers across the \SI{3}{mm} sheath.
-  \item Refinement towards the centre for injection; the reference uses
-        $h=\SI{1.5}{mm}$ at the centre, \SI{6}{mm} at $r=\SI{0.065}{m}$ and
-        \SI{2}{mm} in the sheath.
-  \item Reference mesh: 11\,889 nodes, 5\,804 quadratic triangles; displacement
-        quadratic, pressure and temperature linear.
+  \item Refinement towards the injection point or borehole.
+  \item Displacement quadratic, pressure and temperature linear (reference
+        meshes: quadratic triangles).
 \end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_mesh_spec.pdf}
+\caption{Reference meshes: (a) injection borehole as a point (centre node),
+(b) injection borehole of radius $r_\mathrm{bh}=\SI{2}{mm}$, meshed (disc in
+orange, wall in red), (c) open injection borehole of radius
+$r_\mathrm{bh}=\SI{2}{mm}$ without sheath and without refinement at the outer
+boundary. Top: whole disc with the probe circle (blue); bottom: enlarged centre
+region (black squares).}
+\label{fig:mesh}
+\end{figure}
+
+Three reference meshes are provided (Fig.~\ref{fig:mesh}; files in
+\texttt{mesh/point/}, \texttt{mesh/borehole\_r2mm/} and
+\texttt{mesh/hole\_r2mm\_nosheath/}). All are generated with Gmsh by the script
+\texttt{make\_great\_cell\_mesh\_bh.py}. Meshes~(a) and~(b) are identical
+outside the centre region and contain the \SI{3}{mm} ring of the sheath
+(MaterialID~1), which takes the rock properties in Scenario~II. Mesh~(c) has no
+sheath.
+\begin{description}
+  \item[(a) Injection borehole as a point.] The injection point is the centre
+        node; the source is applied at this node. This mesh was used for all
+        reference results up to version~3: 11\,889 nodes, 5\,804 quadratic
+        triangles. The element size is \SI{1.5}{mm} at the centre,
+        about \SI{2.2}{mm} at $r=\SI{10}{mm}$, \SI{6}{mm} at the probe circle
+        and \SI{2}{mm} in the sheath; 144 nodes lie on the probe circle.
+        The pressure and temperature at the centre node depend on the mesh
+        (Section~\ref{sec:open}).
+  \item[(b) Injection borehole of radius $r_\mathrm{bh}=\SI{0.002}{m}$.] The
+        borehole circle is embedded as mesh edges (32 quadratic edges) and the
+        disc $r\le r_\mathrm{bh}$ is meshed with rock (MaterialID~0, element size
+        \SI{0.4}{mm}, 206 triangles); the element size grows to about
+        \SI{1.2}{mm} at $r=\SI{10}{mm}$ and \SI{6}{mm} at the probe circle:
+        16\,765 nodes, 8\,242 quadratic triangles. The disc and its circle are provided as subdomains
+        (\texttt{borehole}, \texttt{borehole\_wall}); the centre node is kept,
+        so mesh~(b) can also be used with a point source. Mesh~(b) is intended
+        for source terms distributed over the disc, as used by the CAS team
+        (Table~\ref{tab:choices}). For Scenario~II the distributed mass source is
+        $Q_m/(\pi r_\mathrm{bh}^2)=\SI{0.6626}{kg\,m^{-3}\,s^{-1}}$ (with
+        $Q_m=\SI{8.326e-6}{kg\,s^{-1}}$ per m, Section~\ref{sec:schedule-II}),
+        and the thermal source term of Eq.~\eqref{eq:inlet} is distributed in the
+        same way. The meshed disc area is \SI{0.64}{\percent} smaller than
+        $\pi r_\mathrm{bh}^2$ (straight element edges); teams should check that
+        the integrated source equals $Q_m$.
+  \item[(c) Open injection borehole $r_\mathrm{bh}=\SI{0.002}{m}$, no sheath.]
+        The disc $r<r_\mathrm{bh}$ is not meshed: the borehole wall is an inner
+        boundary of the domain (subdomain \texttt{borehole\_wall}, 32 quadratic
+        edges) and there is no centre node. The rock fills the whole disc up to
+        $R=\SI{0.100}{m}$ (MaterialID~0 only), as the rubber sheath is not
+        modelled (Scenario~II). The outer boundary is not refined: the element
+        size is \SI{6}{mm} from the probe circle to the perimeter (4 edges per
+        DSS arc, 6 per PEE arc); the PEE/DSS arc ends and the two fixed points
+        remain nodes. Around the borehole the size grows from \SI{0.4}{mm} at
+        the wall to about \SI{1.2}{mm} at $r=\SI{10}{mm}$ and \SI{6}{mm} at the
+        probe circle, as in mesh~(b): 11\,460 nodes, 5\,650 quadratic triangles,
+        i.e.\ \SI{32}{\percent} fewer nodes than mesh~(b) and slightly fewer than
+        mesh~(a). Injection is applied on the wall as a boundary flux, e.g.\
+        $Q_m/(2\pi r_\mathrm{bh})=\SI{6.626e-4}{kg\,m^{-2}\,s^{-1}}$ for
+        Scenario~II, and the thermal source term of Eq.~\eqref{eq:inlet} as the
+        corresponding heat flux. A pressure or mechanical load on the wall can
+        be applied in the same way.
+\end{description}
+The injection borehole of mesh~(b) is not a hole. The THM5 borehole (radius
+\SI{0.0025}{m}, Table~\ref{tab:geometry}) is a cavity like mesh~(c) and is
+generated with the same script (\texttt{-{}-r\_bh 0.0025 -{}-hole -{}-no\_sheath}).
 
 % ---------------------------------------------------------------
 \section{Material parameters}
