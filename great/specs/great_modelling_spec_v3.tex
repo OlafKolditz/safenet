@@ -14,6 +14,7 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{multirow}
+\usepackage[font=small]{caption}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
@@ -37,7 +38,7 @@ Mostafa Mollaali$^{3,4}$, Olaf Kolditz$^{4,5}$\\[2ex]
 \small $^{3}$Technische Universit\"at Bergakademie Freiberg (TUBAF), Germany\\
 \small $^{4}$Helmholtz Centre for Environmental Research -- UFZ, Leipzig, Germany\\
 \small $^{5}$Technische Universit\"at Dresden, Germany}
-\date{Version 3 -- 9 December 2026, updated 13 December 2026}
+\date{Version 3 -- 9 December 2026, updated 15 December 2026}
 
 \begin{document}
 \maketitle
@@ -61,127 +62,16 @@ the cases M1 and THM2 of Scenario~I.
 \clearpage
 
 % ---------------------------------------------------------------
-\section{Purpose and scope}
-% ---------------------------------------------------------------
-\subsection{General rules}
-\begin{itemize}
-  \item \textbf{Fixed:} everything in Sections~\ref{sec:geometry} to
-        \ref{sec:outputs}. Deviations must be reported.
-  \item \textbf{Free:} numerical method, element type, mesh, time stepping and
-        solver, within the accuracy targets of Section~\ref{sec:verification}.
-  \item \textbf{Units:} SI throughout (m, s, Pa, K, kg). Strains as fractions;
-        plots may use $10^{-2}$\,\%. Exception: the Scenario~II outputs use
-        \si{\celsius}, MPa (gauge), ml/min and ml (Section~\ref{sec:outputs-II}).
-  \item \textbf{Model dimension:} 2D plane strain, horizontal mid-section of
-        the sample, unit thickness \SI{1}{m}. All rates are per metre thickness;
-        in Scenario~II the 3D injection rate is divided by the specimen thickness
-        $B=\SI{0.2}{m}$ (Section~\ref{sec:schedule-II}).
-\end{itemize}
-
-\subsection{Two thermal scenarios}
-\label{sec:scenarios}
-The thermal benchmarks are run in two scenarios that represent two application
-areas (Table~\ref{tab:scenarios}). Both use the same disc geometry, angle convention, mechanical load
-cases and rock mechanical parameters; they differ in the rubber sheath, in how
-heat enters the sample, in the temperature range, the injection programme and
-the hydraulic parameters.
-
-\begin{itemize}
-  \item \textbf{Scenario~I -- heating of the sample (repository-type
-        application).} The sample starts at laboratory temperature and is heated
-        from its outer boundary, as by the heating bands of the GREAT cell, while
-        it is held under the poly-axial load. A short cold-water injection at the
-        centre follows. Heat enters by conduction from the boundary; the
-        scenario tests thermal expansion under poly-axial stress, as in the near
-        field of a heat-generating waste repository. This is the scenario of
-        version~1 of this specification; it is kept unchanged.
-  \item \textbf{Scenario~II -- cold-water injection into a hot rock (geothermal
-        application).} Rock and pore water start uniformly at
-        \SI{300}{\celsius}. After the poly-axial load is applied, water at
-        \SI{15}{\celsius} is injected at a constant low rate for \SI{3600}{s},
-        while the outer boundary is thermally insulated. The injected water is
-        the only thermal input, so the scenario tests cooling-induced
-        contraction, advective heat transport and pressure propagation, as
-        around an injection well in an enhanced geothermal system. It follows
-        the SAFENET-2 THM benchmark proposal of~\cite{Pan2026}.
-\end{itemize}
-
-\begin{table}[htbp]
-\centering
-\caption{Overview of the two thermal scenarios.}
-\label{tab:scenarios}
-\small
-\begin{tabularx}{\textwidth}{@{}lLL@{}}
-\toprule
-Item & Scenario I: heating (version 1) & Scenario II: geothermal \\
-\midrule
-Application        & Repository near field (heat-generating waste) & Enhanced geothermal system, injection well \\
-Rubber sheath      & Yes: \SI{3}{mm}, $0.097 < r \le \SI{0.100}{m}$ & No: rock up to $R=\SI{0.100}{m}$ \\
-Initial temperature & \SI{20}{\celsius} (\SI{293}{K}) & \SI{300}{\celsius} uniform, $T_\mathrm{ref}=T_0$ \\
-Outer thermal boundary & Heated: \SI{20}{\celsius} $\rightarrow$ \SI{90}{\celsius} in \SI{325}{s}, then held & Adiabatic \\
-Injected water     & \SI{20}{\celsius}, \SI{1}{l/min} per m, 4000--4050\,s & \SI{15}{\celsius}, $Q_0=\SI{0.1}{ml/min}$, ramp 2000--2020\,s, constant to 5600\,s \\
-Mechanical load    & Load~A applied at $t=0$ & Load ramped 0--1800\,s, then held \\
-Pore pressure      & $p_0=\SI{1}{MPa}$; outer boundary $p=p_0$ & Gauge pressure $p_0=0$; outer boundary $p=0$ (absolute reference \SI{9}{MPa}) \\
-Matrix permeability & \SI{1.409e-14}{m^2} & \SI{2.58e-19}{m^2} (Greywacke), \SI{1e-19}{m^2} (Gneiss) \\
-Water properties   & Constant (compressibility \SI{4.4e-10}{Pa^{-1}}) & Temperature-dependent (IAPWS-IF97) \\
-Duration           & \SI{5000}{s} & \SI{5600}{s} \\
-Isothermal control & -- & HM run at \SI{15}{\celsius}, same mesh, time steps and flow schedule \\
-Case ID (example)  & THM2, Load A, Greywacke (version 1 naming) & THM2-GW-A-T300~\cite{Pan2026} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Sections~\ref{sec:geometry} to \ref{sec:outputs} cover both scenarios; where
-they differ, subsections or table rows are marked Scenario~I or~II. The
-verification values of Section~\ref{sec:verification} are so far available for
-Scenario~I only.
-
-\subsection{Changes in version 3}
-\label{sec:changes-v3}
-Version~3 adopts the responses of the CAS team~\cite{CAS2026response} to the
-open items of version~2 (Section~\ref{sec:responses}). The changes to the specification are:
-\begin{itemize}
-  \item Scenario~II injection ramp 2000--\SI{2020}{s} (\SI{20}{s}); the
-        \SI{120}{s} of version~2 was a typographical error
-        (Table~\ref{tab:phases-II}, Fig.~\ref{fig:schedule-II}).
-  \item Scenario~II absolute reference pressure \SI{9}{MPa} instead of
-        \SI{8.6}{MPa}, to keep the water well above saturation
-        (\SI{8.59}{MPa} at \SI{300}{\celsius}).
-  \item Scenario~II inlet: energy-consistent thermal source term instead of a
-        fixed \SI{15}{\celsius} (Eq.~\eqref{eq:inlet}); the injected mass rate
-        uses the water density at \SI{15}{\celsius} and atmospheric pressure.
-  \item Scenario~II injection: no injection pressure limit and no pressure
-        condition at the fracture ends; a high $G_c$ suppresses fracturing in
-        cases without propagation.
-  \item THM4 initial crack at $\theta=\ang{45}$ (HM3c orientation).
-  \item Benchmark concept (Fig.~\ref{fig:concept}) redrawn: THM5 added, M1
-        loading aligned with Load~A.
-  \item Angle convention of~\cite{Mollaali2026} agreed for all teams; the
-        laboratory convention is no longer shown (Section~\ref{sec:angles}).
-  \item Material parameters given per phase (solid, porous medium, fracture);
-        bulk thermal properties derived from the phase values, for Scenario~I
-        with back-calculated solid values (Table~\ref{tab:params}).
-  \item Gneiss tensile strength \SI{16.8}{MPa}; water thermal conductivity
-        0.6\,W\,m$^{-1}$\,K$^{-1}$ also at \SI{300}{\celsius}; water density
-        from IAPWS-IF97 at all temperatures for teams with variable density.
-  \item Mesh (Section~\ref{sec:mesh}, Fig.~\ref{fig:mesh}): the reference mesh
-        with the injection point is shown, and two reference meshes with an
-        injection borehole of radius \SI{0.002}{m} are added: (b) borehole
-        meshed, for distributed source terms; (c) open borehole without sheath
-        and without refinement at the outer boundary.
-  \item Section~\ref{sec:open} now lists the modelling choices reported by the
-        CAS team, the responses to all open items, and the items that remain
-        open.
-\end{itemize}
-
-% ---------------------------------------------------------------
 \section{Benchmark matrix}
+\label{sec:matrix}
 % ---------------------------------------------------------------
 The benchmarks add one process at a time: mechanics (M), then fluid flow (HM),
 then heat (THM), each for an intact sample, a single fracture and a fracture
 network (Fig.~\ref{fig:concept}, Table~\ref{tab:matrix}). For Scenario~I this
 version specifies \textbf{M1} and \textbf{THM2} in full; the fractured cases
-follow the same conventions and are added later.
+follow the same conventions and are added later. The two thermal scenarios,
+Scenario~I (heating) and Scenario~II (cold-water injection into hot rock), are
+described in Section~\ref{sec:scenarios}.
 
 Scenario~II adopts the THM case matrix of~\cite{Pan2026} (Table~5 there),
 restricted to the initial temperature $T_0=\SI{300}{\celsius}$. Each THM run is
@@ -249,6 +139,186 @@ doubles its run counts (6 / 14 / 68); it is not part of this specification.
 Teams are encouraged to run the stepwise sequence T $\rightarrow$ TH
 $\rightarrow$ THM used for the reference model, since each step has its own
 check.
+
+% ---------------------------------------------------------------
+\section{Purpose and scope}
+% ---------------------------------------------------------------
+\subsection{General rules}
+\begin{itemize}
+  \item \textbf{Fixed:} everything in Sections~\ref{sec:geometry} to
+        \ref{sec:outputs}. Deviations must be reported.
+  \item \textbf{Free:} numerical method, element type, mesh, time stepping and
+        solver, within the accuracy targets of Section~\ref{sec:verification}.
+  \item \textbf{Units:} SI throughout (m, s, Pa, K, kg). Strains as fractions;
+        plots may use $10^{-2}$\,\%. Exception: the Scenario~II outputs use
+        \si{\celsius}, MPa (gauge), ml/min and ml (Section~\ref{sec:outputs-II}).
+  \item \textbf{Model dimension:} 2D plane strain, horizontal mid-section of
+        the sample, unit thickness \SI{1}{m}. All rates are per metre thickness;
+        in Scenario~II the 3D injection rate is divided by the specimen thickness
+        $B=\SI{0.2}{m}$ (Section~\ref{sec:schedule-II}).
+\end{itemize}
+
+\subsection{Two thermal scenarios}
+\label{sec:scenarios}
+The thermal benchmarks are run in two scenarios that represent two application
+areas (Table~\ref{tab:scenarios}). Both use the same disc geometry, angle convention, mechanical load
+cases and rock mechanical parameters; they differ in the rubber sheath, in how
+heat enters the sample, in the temperature range, the injection programme and
+the hydraulic parameters.
+
+\begin{itemize}
+  \item \textbf{Scenario~I -- heating of the sample (repository-type
+        application).} The sample starts at laboratory temperature and is heated
+        from its outer boundary, as by the heating bands of the GREAT cell, while
+        it is held under the poly-axial load. A short cold-water injection at the
+        centre follows. Heat enters by conduction from the boundary; the
+        scenario tests thermal expansion under poly-axial stress, as in the near
+        field of a heat-generating waste repository. This is the scenario of
+        version~1 of this specification; it is kept unchanged.
+  \item \textbf{Scenario~II -- cold-water injection into a hot rock (geothermal
+        application).} Rock and pore water start uniformly at
+        \SI{300}{\celsius}. After the poly-axial load is applied, water at
+        \SI{15}{\celsius} is injected at a constant low rate for \SI{3600}{s},
+        while the outer boundary is thermally insulated. The injected water is
+        the only thermal input, so the scenario tests cooling-induced
+        contraction, advective heat transport and pressure propagation, as
+        around an injection well in an enhanced geothermal system. It follows
+        the SAFENET-2 THM benchmark proposal of~\cite{Pan2026}.
+\end{itemize}
+
+Figures~\ref{fig:scenario-I} and~\ref{fig:scenario-II} show the two scenarios
+in the same compact form for the intact sample (THM2) under Load~A. The upper
+part shows the sample with the PEE and DSS loads, the initial temperature, the
+injection point at the centre and the outer boundary conditions; the lower part
+shows the schedule of the mechanical load, the temperatures and the injection
+rate on a common time axis of 0--\SI{5600}{s}. The comparison shows the main
+differences:
+\begin{itemize}
+  \item \textbf{Direction of the thermal load.} In Scenario~I heat enters from
+        the outer boundary (red ring, \SI{20}{\celsius} $\rightarrow$
+        \SI{90}{\celsius} in \SI{325}{s}) and the sample expands; the short
+        injection at \SI{20}{\celsius} then cools the centre. In Scenario~II the
+        outer boundary is adiabatic and the injected water at \SI{15}{\celsius}
+        is the only thermal input, so the hot sample (\SI{300}{\celsius}) cools
+        and contracts around the injection point.
+  \item \textbf{Mechanical load path.} Load~A is applied at $t=0$ in
+        Scenario~I and ramped over 0--\SI{1800}{s} in Scenario~II, followed by a
+        hold until the injection starts at \SI{2000}{s}.
+  \item \textbf{Injection.} Scenario~I injects at a high rate for a short time
+        (\SI{1}{l/min} per m for \SI{50}{s}, 4000--\SI{4050}{s}) after
+        \SI{4000}{s} of heating; Scenario~II injects at a low rate for a long
+        time ($Q_0=\SI{0.1}{ml/min}$ for \SI{3600}{s}, from \SI{2000}{s}). The
+        rate of Scenario~I is given per metre thickness, that of Scenario~II as
+        the 3D rate, which is divided by the specimen thickness
+        (Section~\ref{sec:schedule-II}).
+  \item \textbf{Sample and boundary.} Scenario~I keeps the \SI{3}{mm} rubber
+        sheath (blue ring) and a drained boundary at $p_0=\SI{1}{MPa}$;
+        Scenario~II has no sheath, and the gauge pressure is zero at the outer
+        boundary (absolute reference \SI{9}{MPa}).
+\end{itemize}
+The full schedules, initial and boundary conditions are given in
+Section~\ref{sec:schedule}; Table~\ref{tab:scenarios} summarises all
+differences.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{fig_scenario_I.pdf}
+  \caption{Scenario~I -- heating. Top: Load~A normal tractions (MPa) on the
+  PEEs (red) and DSSs (blue), probe circle $r=\SI{0.065}{m}$ (dashed),
+  injection point (green), heated outer boundary (red ring) and rubber sheath
+  (blue ring). Bottom: mechanical load (fraction of Load~A), outer boundary
+  temperature $T_\mathrm{outer}$ (red), injection temperature $T_\mathrm{in}$
+  and injection rate $Q_\mathrm{in}$ (green). The simulation ends at
+  \SI{5000}{s} (grey).}
+  \label{fig:scenario-I}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{fig_scenario_II.pdf}
+  \caption{Scenario~II -- cold-water injection into hot rock. Top: as
+  Fig.~\ref{fig:scenario-I}, without sheath and with an adiabatic outer
+  boundary. Bottom: mechanical load ramp (0--\SI{1800}{s}) and hold, initial
+  temperature $T_0$ (red, dashed), injection temperature $T_\mathrm{in}$
+  (blue, applied through the source term of Eq.~\eqref{eq:inlet}) and
+  injection rate $Q_\mathrm{in}$ (green, 3D rate).}
+  \label{fig:scenario-II}
+\end{minipage}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Overview of the two thermal scenarios.}
+\label{tab:scenarios}
+\small
+\begin{tabularx}{\textwidth}{@{}lLL@{}}
+\toprule
+Item & Scenario I: heating (version 1) & Scenario II: geothermal \\
+\midrule
+Application        & Repository near field (heat-generating waste) & Enhanced geothermal system, injection well \\
+Rubber sheath      & Yes: \SI{3}{mm}, $0.097 < r \le \SI{0.100}{m}$ & No: rock up to $R=\SI{0.100}{m}$ \\
+Initial temperature & \SI{20}{\celsius} (\SI{293}{K}) & \SI{300}{\celsius} uniform, $T_\mathrm{ref}=T_0$ \\
+Outer thermal boundary & Heated: \SI{20}{\celsius} $\rightarrow$ \SI{90}{\celsius} in \SI{325}{s}, then held & Adiabatic \\
+Injected water     & \SI{20}{\celsius}, \SI{1}{l/min} per m, 4000--4050\,s & \SI{15}{\celsius}, $Q_0=\SI{0.1}{ml/min}$, ramp 2000--2020\,s, constant to 5600\,s \\
+Mechanical load    & Load~A applied at $t=0$ & Load ramped 0--1800\,s, then held \\
+Pore pressure      & $p_0=\SI{1}{MPa}$; outer boundary $p=p_0$ & Gauge pressure $p_0=0$; outer boundary $p=0$ (absolute reference \SI{9}{MPa}) \\
+Matrix permeability & \SI{1.409e-14}{m^2} & \SI{2.58e-19}{m^2} (Greywacke), \SI{1e-19}{m^2} (Gneiss) \\
+Water properties   & Constant (compressibility \SI{4.4e-10}{Pa^{-1}}) & Temperature-dependent (IAPWS-IF97) \\
+Duration           & \SI{5000}{s} & \SI{5600}{s} \\
+Isothermal control & -- & HM run at \SI{15}{\celsius}, same mesh, time steps and flow schedule \\
+Case ID (example)  & THM2, Load A, Greywacke (version 1 naming) & THM2-GW-A-T300~\cite{Pan2026} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sections~\ref{sec:geometry} to \ref{sec:outputs} cover both scenarios; where
+they differ, subsections or table rows are marked Scenario~I or~II. The
+verification values of Section~\ref{sec:verification} are so far available for
+Scenario~I only.
+
+\subsection{Changes in version 3}
+\label{sec:changes-v3}
+Version~3 adopts the responses of the CAS team~\cite{CAS2026response} to the
+open items of version~2 (Section~\ref{sec:responses}). The changes to the specification are:
+\begin{itemize}
+  \item Document structure (update of 15 December 2026): the benchmark matrix
+        is now Section~\ref{sec:matrix}, before the purpose and scope; the two
+        scenarios are illustrated in compact form in
+        Figs.~\ref{fig:scenario-I} and~\ref{fig:scenario-II}
+        (Section~\ref{sec:scenarios}).
+  \item Scenario~II injection ramp 2000--\SI{2020}{s} (\SI{20}{s}); the
+        \SI{120}{s} of version~2 was a typographical error
+        (Table~\ref{tab:phases-II}, Fig.~\ref{fig:schedule-II}).
+  \item Scenario~II absolute reference pressure \SI{9}{MPa} instead of
+        \SI{8.6}{MPa}, to keep the water well above saturation
+        (\SI{8.59}{MPa} at \SI{300}{\celsius}).
+  \item Scenario~II inlet: energy-consistent thermal source term instead of a
+        fixed \SI{15}{\celsius} (Eq.~\eqref{eq:inlet}); the injected mass rate
+        uses the water density at \SI{15}{\celsius} and atmospheric pressure.
+  \item Scenario~II injection: no injection pressure limit and no pressure
+        condition at the fracture ends; a high $G_c$ suppresses fracturing in
+        cases without propagation.
+  \item THM4 initial crack at $\theta=\ang{45}$ (HM3c orientation).
+  \item Benchmark concept (Fig.~\ref{fig:concept}) redrawn: THM5 added, M1
+        loading aligned with Load~A.
+  \item Angle convention of~\cite{Mollaali2026} agreed for all teams; the
+        laboratory convention is no longer shown (Section~\ref{sec:angles}).
+  \item Material parameters given per phase (solid, porous medium, fracture);
+        bulk thermal properties derived from the phase values, for Scenario~I
+        with back-calculated solid values (Table~\ref{tab:params}).
+  \item Gneiss tensile strength \SI{16.8}{MPa}; water thermal conductivity
+        0.6\,W\,m$^{-1}$\,K$^{-1}$ also at \SI{300}{\celsius}; water density
+        from IAPWS-IF97 at all temperatures for teams with variable density.
+  \item Mesh (Section~\ref{sec:mesh}, Fig.~\ref{fig:mesh}): the reference mesh
+        with the injection point is shown, and two reference meshes with an
+        injection borehole of radius \SI{0.002}{m} are added: (b) borehole
+        meshed, for distributed source terms; (c) open borehole without sheath
+        and without refinement at the outer boundary.
+  \item Section~\ref{sec:open} now lists the modelling choices reported by the
+        CAS team, the responses to all open items, and the items that remain
+        open.
+\end{itemize}
 
 % ---------------------------------------------------------------
 \section{Geometry and conventions}
