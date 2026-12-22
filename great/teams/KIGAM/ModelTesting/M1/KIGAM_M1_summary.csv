@@ -1,0 +1,5 @@
+test,case,quantity,kigam,reference,deviation,criterion,result,note,deviation_vs_criterion
+M1,M1-GW-A-PEEDSS,max |eps_vol - ref| on r_p at 2000 s [microstrain],-169.479,-166.185,3.294,<= 2 % or 5 microstrain,pass,theta = 269 deg; 1.98 %,3.29 microstrain = 1.98 %
+M1,M1-GW-A-PEEonly,max |eps_vol - ref| on r_p at 2000 s [microstrain],-134.754,-132.075,2.679,<= 2 % or 5 microstrain,pass,theta = 269 deg; 2.03 %,2.68 microstrain = 2.03 %
+M1,M1-GN-A-PEEDSS,max |eps_vol - ref| on r_p at 2000 s [microstrain],-65.0397,-63.889,1.151,<= 2 % or 5 microstrain,pass,theta = 269 deg; 1.80 %,1.15 microstrain = 1.80 %
+M1,M1-GN-A-PEEonly,max |eps_vol - ref| on r_p at 2000 s [microstrain],-51.7084,-50.7756,0.9328,<= 2 % or 5 microstrain,pass,theta = 269 deg; 1.84 %,0.933 microstrain = 1.84 %
