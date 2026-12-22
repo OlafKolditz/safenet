@@ -1,0 +1,7 @@
+test,case,quantity,kigam,reference,deviation,criterion,result,note,deviation_vs_criterion
+T2,T2-GW-T300,energy balance: heat removed -dH (KIGAM column) and int Q_wall dt (reference column) at 5600 s [J per m],35380,35375,0.0001434,<= 1 %,pass,relative; both from the KIGAM model,0.0143 %
+T2,T2-GW-T300,max |T_wall - T_ref| [K],299.14,299.122,0.0175,<= 0.05 K,pass,t = 2030 s,0.0175 K
+T2,T2-GW-T300,max |T_P0 - T_ref| [K],299.576,299.575,0.00063,<= 0.05 K,pass,t = 5550 s,0.00063 K
+T2,T2-GN-T300,energy balance: heat removed -dH (KIGAM column) and int Q_wall dt (reference column) at 5600 s [J per m],35416.5,35411.5,0.0001427,<= 1 %,pass,relative; both from the KIGAM model,0.0143 %
+T2,T2-GN-T300,max |T_wall - T_ref| [K],299.241,299.226,0.0152,<= 0.05 K,pass,t = 2030 s,0.0152 K
+T2,T2-GN-T300,max |T_P0 - T_ref| [K],299.544,299.543,0.00062,<= 0.05 K,pass,t = 5600 s,0.00062 K
