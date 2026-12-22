@@ -1,0 +1,5 @@
+test,case,quantity,kigam,reference,deviation,criterion,result,note,deviation_vs_criterion
+T1,T1-GW-T300,max |T_P0 - T_ref| over t [K],241.725,241.89,0.1652,<= 0.1 K or 1 %,pass,t = 5600 s; 0.28 % of the drop,0.165 K = 0.06 % of 285 K
+T1,T1-GW-T300,max |T(r) - T_ref| on profiles [K],216.453,215.457,0.996,<= 0.1 K or 1 % (of the wall drop 285 K),pass,"t = 2060 s, r = 9.0 mm; 0.35 % of 285 K, 1.18 % of the local drop",0.996 K = 0.35 % of 285 K
+T1,T1-GN-T300,max |T_P0 - T_ref| over t [K],228.756,228.955,0.1991,<= 0.1 K or 1 %,pass,t = 5600 s; 0.28 % of the drop,0.199 K = 0.07 % of 285 K
+T1,T1-GN-T300,max |T(r) - T_ref| on profiles [K],208.964,207.992,0.972,<= 0.1 K or 1 % (of the wall drop 285 K),pass,"t = 2060 s, r = 9.0 mm; 0.34 % of 285 K, 1.06 % of the local drop",0.972 K = 0.34 % of 285 K
