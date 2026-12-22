@@ -1,0 +1,21 @@
+quantity,value,unit,source
+"rho_w (300 C, 9 MPa, IF97)",713.071,kg/m3,IAPWS-IF97; strategy Table 3: 714.2
+"mu_w (300 C, 9 MPa, IF97)",8.60263e-05,Pa s,IAPWS-IF97; strategy Table 3: 8.62e-5
+"c_w (300 C, 9 MPa, IF97)",5730.47,J/kg/K,IAPWS-IF97
+"beta_p (300 C, 9 MPa, IF97)",3.15552e-09,1/Pa,"IAPWS-IF97, (1/rho) drho/dp; strategy Sec. 8.5 asks to state it"
+lambda_w,0.6,W/m/K,spec v3 Table 6
+"rho_in (15 C, 1 atm, IF97)",999.101,kg/m3,spec v3 Sec. 7.2: injected mass from this density
+"c_in (15 C, 1 atm)",4189,J/kg/K,"spec v3 eq. (inlet), IF97 gives 4189.1"
+lambda_eff,2.4905,W/m/K,phi lam_w + (1-phi) lam_s; spec v3 Table 4: 2.49
+(rho c)_eff,2.26167e+06,J/m3/K,phi (rho c)_w + (1-phi) rho_s c_s; spec v3 Table 4: 2.262e6
+Q0,1.66667e-09,m3/s,0.1 ml/min
+"Q_2D volume, Q0/B, B = 0.2 m",8.33333e-09,m3/s per m,
+"Q_m mass, Q0/B, B = 0.2 m",8.32584e-06,kg/s per m,rho_in x Q_2D
+"q wall mass flux, Q0/B, B = 0.2 m",0.00066255,kg/m2/s,"Q_m / (2 pi r_bh), r_bh = 2 mm"
+"Q_T at T_w = 300 C, Q0/B, B = 0.2 m",-9.93993,W per m,Q_m c_in (T_in - T_w)
+"Q_m c_in, Q0/B, B = 0.2 m",0.034877,W/K per m,wall heat-transfer coefficient of the inlet term
+K drained,1.94565e+10,Pa,E/(3(1-2nu))
+G,1.05709e+10,Pa,E/(2(1+nu))
+"free volumetric thermal strain per K, 2D plane strain 2(1+nu)aT",2.032e-05,1/K,"strategy Table 2, TM1"
+"hydraulic diffusivity k/(mu S_w), S_w = phi beta_p (rigid, H1)",0.000190085,m2/s,orientation only; storage definition per team
+DSS loaded,yes (mean of adjacent PEEs),-,spec v3; strategy Sec. 9: changes M1 strain by 20 %
