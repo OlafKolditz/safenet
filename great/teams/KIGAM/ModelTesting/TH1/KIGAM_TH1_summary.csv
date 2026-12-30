@@ -1,0 +1,21 @@
+test,case,quantity,kigam,reference,deviation,criterion,result,note,deviation_vs_criterion
+TH1,TH1-GW-T300,energy balance |dH - Q_wall - advection| / |dH| at 5600 s,35722.8,35716.7,0.000171,<= 1 %,pass,J per m,0.0171 %
+TH1,TH1-GW-T300,max |T_wall - T_ref| from 2040 s [K],297.96,297.946,0.01321,<= 0.1 K,pass,t = 3050 s,0.0132 K
+TH1,TH1-GW-T300,max |T_P0 - T_ref| from 2040 s [K],299.565,299.564,0.00064,<= 0.1 K,pass,t = 5600 s,0.00064 K
+TH1,TH1-GW-T300,advection effect on T_wall at 5600 s [K],-0.0141766,-0.0143135,0.0001369,<= 0.1 K,pass,const - noflow,0.000137 K
+TH1,TH1-GW-T300,max |p_wall - ref| / ref from 2100 s,2.4137,2.42398,0.004238,<= 2 % (H1),pass,t = 2100 s; relative,0.424 %
+TH1,TH1-GW-T300,max |p_P0 - ref| / ref from 2100 s,0.26654,0.266923,0.001436,<= 2 % (H1),pass,t = 2100 s; relative,0.144 %
+TH1,TH1-GW-T300,"max |T(r) - T_ref| along theta = 0 at 3800, 5600 s [K]",298.05,298.038,0.01188,<= 0.1 K,pass,"t = 3800 s, r = 3.0 mm",0.0119 K
+TH1,TH1-GW-T300,mass balance Q(r_p)/Q_m at 5600 s [-],0.998026,1,0.001974,<= 1 %,pass,relative; reference 1 = steady state (Thiem),0.197 %
+TH1,TH1-GW-T300-noflow,max |T_wall - T_ref| from 2040 s [K],297.955,297.941,0.01308,<= 0.1 K,pass,t = 3100 s,0.0131 K
+TH1,TH1-GW-T300-noflow,max |T_P0 - T_ref| from 2040 s [K],299.576,299.575,0.00061,<= 0.1 K,pass,t = 5550 s,0.00061 K
+TH1,TH1-GN-T300,energy balance |dH - Q_wall - advection| / |dH| at 5600 s,35705.2,35699.3,0.0001649,<= 1 %,pass,J per m,0.0165 %
+TH1,TH1-GN-T300,max |T_wall - T_ref| from 2040 s [K],298.263,298.252,0.011,<= 0.1 K,pass,t = 3000 s,0.011 K
+TH1,TH1-GN-T300,max |T_P0 - T_ref| from 2040 s [K],299.54,299.539,0.00063,<= 0.1 K,pass,t = 5600 s,0.00063 K
+TH1,TH1-GN-T300,advection effect on T_wall at 5600 s [K],-0.0106353,-0.0107357,0.0001004,<= 0.1 K,pass,const - noflow,0.0001 K
+TH1,TH1-GN-T300,max |p_wall - ref| / ref from 2100 s,6.22733,6.25385,0.00424,<= 2 % (H1),pass,t = 2100 s; relative,0.424 %
+TH1,TH1-GN-T300,max |p_P0 - ref| / ref from 2100 s,0.687661,0.688656,0.001444,<= 2 % (H1),pass,t = 2100 s; relative,0.144 %
+TH1,TH1-GN-T300,"max |T(r) - T_ref| along theta = 0 at 3800, 5600 s [K]",298.319,298.31,0.00953,<= 0.1 K,pass,"t = 3800 s, r = 3.0 mm",0.00953 K
+TH1,TH1-GN-T300,mass balance Q(r_p)/Q_m at 5600 s [-],0.998026,1,0.001974,<= 1 %,pass,relative; reference 1 = steady state (Thiem),0.197 %
+TH1,TH1-GN-T300-noflow,max |T_wall - T_ref| from 2040 s [K],298.27,298.259,0.0109,<= 0.1 K,pass,t = 3000 s,0.0109 K
+TH1,TH1-GN-T300-noflow,max |T_P0 - T_ref| from 2040 s [K],299.544,299.543,0.00061,<= 0.1 K,pass,t = 5600 s,0.00061 K

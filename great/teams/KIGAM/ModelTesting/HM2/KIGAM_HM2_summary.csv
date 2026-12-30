@@ -1,0 +1,21 @@
+test,case,quantity,kigam,reference,deviation,criterion,result,note,deviation_vs_criterion
+HM2,HM2-GW-A-T300-Qspec-cf0,max |p_wall - ref| / ref from 2100 s,2.4109,2.4214,0.004339,<= 5 %,pass,t = 2120 s; relative,0.434 %
+HM2,HM2-GW-A-T300-Qspec-cf0,max |p_P0 - ref| / ref from 2100 s,0.265202,0.265638,0.001643,<= 5 %,pass,t = 2120 s; relative,0.164 %
+HM2,HM2-GW-A-T300-Qspec-cf0,max |p_P90 - ref| / ref from 2100 s,0.265097,0.265638,0.002036,<= 5 %,pass,t = 2120 s; relative,0.204 %
+HM2,HM2-GW-A-T300-Qspec-cf0,max |p_P0 - ref| before 2100 s [MPa],0.0492765,0.0573151,0.008039,"-- (load phase, tested by HM1)",info,t = 100 s; 8.04 kPa; UFZ: 4.5 kPa at 2000 s from the 200 s hold step (strategy Sec. 12.2),8.04 kPa
+HM2,HM2-GW-A-T300-Qspec-cf0,max |eps_vol P0 - ref| over t [microstrain],-318.621,-319.255,0.6331,<= 5 % or 10 microstrain,pass,t = 2009 s; 0.20 %,0.633 microstrain = 0.20 %
+HM2,HM2-GW-A-T300-Qspec-cf0,max |eps_vol P90 - ref| over t [microstrain],-157.849,-156.737,1.112,<= 5 % or 10 microstrain,pass,t = 2049 s; 0.71 %,1.11 microstrain = 0.71 %
+HM2,HM2-GW-A-T300-Qspec-cf0,injection strain d eps_vol P0 at 5600 s [microstrain],9.59119,9.75202,0.1608,<= 5 % or 10 microstrain,pass,eps_vol(5600 s) - eps_vol(2000 s); 1.65 %,0.161 microstrain = 1.65 %
+HM2,HM2-GW-A-T300-Qspec-cf0,injection strain d eps_vol wall at 5600 s [microstrain],58.1573,61.1855,3.028,<= 5 % or 10 microstrain,pass,"eps_vol(5600 s) - eps_vol(2000 s); 4.95 %; KIGAM: zones with centroid r < 2.5 mm, reference: exact at r = a",3.03 microstrain = 4.95 %
+HM2,HM2-GW-A-T300-Qspec-cf0,"profiles p at 2000, 2060, 3800, 5600 s, theta = 0 and 90 deg [MPa]",1.92772,1.9361,0.008382,<= 5 % (of steady wall p),pass,"t = 2060 s, r = 4 mm, theta = 90 deg; 0.35 % of the steady wall pressure 2.424 MPa",8.38 kPa = 0.35 % of the steady wall pressure
+HM2,HM2-GW-A-T300-Qspec-cf0,"profiles d eps_vol = eps_vol(t) - eps_vol(2000 s) at 2060, 3800, 5600 s, theta = 0 and 90 deg [microstrain]",47.3909,49.2659,1.875,<= 5 % or 10 microstrain,pass,"t = 2060 s, r = 4 mm, theta = 90 deg; 3.81 %",1.88 microstrain = 3.81 %
+HM2,HM2-GN-A-T300-Qspec-cf0,max |p_wall - ref| / ref from 2100 s,6.22408,6.25077,0.00427,<= 5 %,pass,t = 2110 s; relative,0.427 %
+HM2,HM2-GN-A-T300-Qspec-cf0,max |p_P0 - ref| / ref from 2100 s,0.686148,0.687128,0.001427,<= 5 %,pass,t = 2110 s; relative,0.143 %
+HM2,HM2-GN-A-T300-Qspec-cf0,max |p_P90 - ref| / ref from 2100 s,0.686031,0.687128,0.001597,<= 5 %,pass,t = 2110 s; relative,0.16 %
+HM2,HM2-GN-A-T300-Qspec-cf0,max |p_P0 - ref| before 2100 s [MPa],0.136941,0.127056,0.009884,"-- (load phase, tested by HM1)",info,t = 2017 s; 9.88 kPa; UFZ: 4.5 kPa at 2000 s from the 200 s hold step (strategy Sec. 12.2),9.88 kPa
+HM2,HM2-GN-A-T300-Qspec-cf0,max |eps_vol P0 - ref| over t [microstrain],-121.304,-121.566,0.262,<= 5 % or 10 microstrain,pass,t = 2015 s; 0.22 %,0.262 microstrain = 0.22 %
+HM2,HM2-GN-A-T300-Qspec-cf0,max |eps_vol P90 - ref| over t [microstrain],-57.2799,-56.927,0.3529,<= 5 % or 10 microstrain,pass,t = 2047 s; 0.62 %,0.353 microstrain = 0.62 %
+HM2,HM2-GN-A-T300-Qspec-cf0,injection strain d eps_vol P0 at 5600 s [microstrain],7.29453,7.31104,0.01651,<= 5 % or 10 microstrain,pass,eps_vol(5600 s) - eps_vol(2000 s); 0.23 %,0.0165 microstrain = 0.23 %
+HM2,HM2-GN-A-T300-Qspec-cf0,injection strain d eps_vol wall at 5600 s [microstrain],40.7375,42.6665,1.929,<= 5 % or 10 microstrain,pass,"eps_vol(5600 s) - eps_vol(2000 s); 4.52 %; KIGAM: zones with centroid r < 2.5 mm, reference: exact at r = a",1.93 microstrain = 4.52 %
+HM2,HM2-GN-A-T300-Qspec-cf0,"profiles p at 2000, 2060, 3800, 5600 s, theta = 0 and 90 deg [MPa]",5.04765,5.06517,0.01753,<= 5 % (of steady wall p),pass,"t = 2060 s, r = 4 mm, theta = 90 deg; 0.28 % of the steady wall pressure 6.254 MPa",17.5 kPa = 0.28 % of the steady wall pressure
+HM2,HM2-GN-A-T300-Qspec-cf0,"profiles d eps_vol = eps_vol(t) - eps_vol(2000 s) at 2060, 3800, 5600 s, theta = 0 and 90 deg [microstrain]",33.9884,34.9827,0.9943,<= 5 % or 10 microstrain,pass,"t = 2060 s, r = 4 mm, theta = 90 deg; 2.84 %",0.994 microstrain = 2.84 %

@@ -1,0 +1,19 @@
+test,case,quantity,kigam,reference,deviation,criterion,result,note,deviation_vs_criterion
+HM1,HM1-GW-A-step-cf0,"p_P0 at 0.1 s, end of the load step [MPa]",7.25096,7.22287,0.003889,<= 5 %,pass,t = 0.1 s; relative; reference with Load A rising over 0-0.1 s (as strategy Table 24),0.389 %
+HM1,HM1-GW-A-step-cf0,max |p_P0 - ref| over t [MPa],4.39668,4.25268,0.144,<= 5 % (of the peak),pass,t = 6 s; 1.92 % of the analytical peak 7.519 MPa,0.144 MPa = 1.92 % of the peak
+HM1,HM1-GW-A-step-cf0,max |eps_vol P0 - ref| over t [microstrain],-177.248,-181.766,4.518,<= 5 % (of max |ref|),pass,t = 6 s; 1.41 % of max |ref| 319.6 microstrain,4.52 microstrain = 1.41 % of max |ref|
+HM1,HM1-GW-A-step-cf0,eps_vol P0 drained at 600 s [microstrain],-319.181,-319.571,0.00122,<= 5 %,pass,relative; = M1,0.122 %
+HM1,HM1-GN-A-step-cf0,"p_P0 at 0.1 s, end of the load step [MPa]",6.83693,6.81337,0.003458,<= 5 %,pass,t = 0.1 s; relative; reference with Load A rising over 0-0.1 s (as strategy Table 24),0.346 %
+HM1,HM1-GN-A-step-cf0,max |p_P0 - ref| over t [MPa],4.03912,3.88163,0.1575,<= 5 % (of the peak),pass,t = 5 s; 2.24 % of the analytical peak 7.024 MPa,0.1575 MPa = 2.24 % of the peak
+HM1,HM1-GN-A-step-cf0,max |eps_vol P0 - ref| over t [microstrain],-85.5621,-86.9955,1.433,<= 5 % (of max |ref|),pass,t = 5 s; 1.17 % of max |ref| 122.9 microstrain,1.43 microstrain = 1.17 % of max |ref|
+HM1,HM1-GN-A-step-cf0,eps_vol P0 drained at 600 s [microstrain],-122.71,-122.857,0.001199,<= 5 %,pass,relative; = M1,0.12 %
+HM1,HM1-GW-A-ramp-cf0,"p_P0 plateau, mean over 300-1800 s [MPa]",0.0575157,0.0575846,6.895e-05,<= 5 %,pass,relative 0.12 %,6.895e-05 MPa = 0.12 %
+HM1,HM1-GW-A-ramp-cf0,max |p_P0 - ref| outside the ramp transients [MPa],0.0567583,0.0573151,0.0005568,<= 5 % (of the plateau),pass,"t = 100 s; 0.97 % of the plateau; transients 0-100 s and 1800-1900 s (dt = 10 s): max 5.0 kPa at 10 s (8.6 %; UFZ 6-10 %, strategy Table 25)",0.0005568 MPa = 0.97 % of the plateau
+HM1,HM1-GW-A-ramp-cf0,"max |p_P0 - ref| in the ramp transients (0-100 s, 1800-1900 s) [MPa]",0.0228683,0.0278342,0.004966,"-- (time-step error, dt = 10 s)",info,"t = 10 s; 8.62 % of the plateau; UFZ 6-10 % with dt = 10 s, 1.1 % with dt = 1 s (strategy Table 25)",0.004966 MPa = 8.62 % of the plateau
+HM1,HM1-GW-A-ramp-cf0,max |eps_vol P0 - ref| over t [microstrain],-318.684,-319.224,0.5397,<= 5 % (of max |ref|),pass,t = 1830 s; 0.17 % of max |ref| 319.6 microstrain,0.54 microstrain = 0.17 % of max |ref|
+HM1,HM1-GW-A-ramp-cf0,eps_vol P0 at 2000 s [microstrain],-319.178,-319.571,0.001229,<= 5 %,pass,relative,0.123 %
+HM1,HM1-GN-A-ramp-cf0,"p_P0 plateau, mean over 300-1800 s [MPa]",0.0427383,0.0428373,9.898e-05,<= 5 %,pass,relative 0.23 %,9.898e-05 MPa = 0.23 %
+HM1,HM1-GN-A-ramp-cf0,max |p_P0 - ref| outside the ramp transients [MPa],0.0424922,0.0427839,0.0002916,<= 5 % (of the plateau),pass,"t = 100 s; 0.68 % of the plateau; transients 0-100 s and 1800-1900 s (dt = 10 s): max 6.0 kPa at 1810 s (14.0 %; UFZ 6-10 %, strategy Table 25)",0.0002916 MPa = 0.68 % of the plateau
+HM1,HM1-GN-A-ramp-cf0,"max |p_P0 - ref| in the ramp transients (0-100 s, 1800-1900 s) [MPa]",0.0251776,0.019161,0.006017,"-- (time-step error, dt = 10 s)",info,"t = 1810 s; 14.05 % of the plateau; UFZ 6-10 % with dt = 10 s, 1.1 % with dt = 1 s (strategy Table 25)",0.006017 MPa = 14.05 % of the plateau
+HM1,HM1-GN-A-ramp-cf0,max |eps_vol P0 - ref| over t [microstrain],-122.54,-122.762,0.2219,<= 5 % (of max |ref|),pass,t = 1820 s; 0.18 % of max |ref| 122.9 microstrain,0.222 microstrain = 0.18 % of max |ref|
+HM1,HM1-GN-A-ramp-cf0,eps_vol P0 at 2000 s [microstrain],-122.69,-122.857,0.001366,<= 5 %,pass,relative,0.137 %

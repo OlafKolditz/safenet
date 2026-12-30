@@ -1,0 +1,9 @@
+test,case,quantity,kigam,reference,deviation,criterion,result,note,deviation_vs_criterion
+TM1,TM1-GW-A-T300,max |eps_vol P0 - ref| over t [microstrain],-1551.74,-1548.46,3.283,<= 5 %,pass,t = 5600 s; 0.21 %,3.28 microstrain = 0.21 %
+TM1,TM1-GW-A-T300,max |eps_vol P90 - ref| over t [microstrain],-1397.78,-1393.96,3.826,<= 5 %,pass,t = 5600 s; 0.27 %,3.83 microstrain = 0.27 %
+TM1,TM1-GW-A-T300,"profiles eps_vol at 2000, 2060, 3800, 5600 s, r >= 20 mm, theta = 0 and 90 deg [microstrain]",-405.684,-378.712,26.97,<= 5 % (of max |ref|),pass,"t = 2060 s, r = 22.0 mm, line 0; 1.10 % of max |ref| 2452 microstrain",27 microstrain = 1.10 % of max |ref|
+TM1,TM1-GW-A-T300,"profiles eps_vol at 5600 s, r >= 7.5 mm, theta = 0 and 90 deg [microstrain]",-1352.03,-1329.61,22.42,<= 5 % (of max |ref|),pass,"t = 5600 s, r = 71.0 mm, line 2; 0.67 % of max |ref| 3334 microstrain",22.4 microstrain = 0.67 % of max |ref|
+TM1,TM1-GN-A-T300,max |eps_vol P0 - ref| over t [microstrain],-1356.89,-1354.1,2.793,<= 5 %,pass,t = 5550 s; 0.21 %,2.79 microstrain = 0.21 %
+TM1,TM1-GN-A-T300,max |eps_vol P90 - ref| over t [microstrain],-1312.85,-1309.93,2.926,<= 5 %,pass,t = 5600 s; 0.22 %,2.93 microstrain = 0.22 %
+TM1,TM1-GN-A-T300,"profiles eps_vol at 2000, 2060, 3800, 5600 s, r >= 20 mm, theta = 0 and 90 deg [microstrain]",-261.778,-241.195,20.58,<= 5 % (of max |ref|),pass,"t = 2060 s, r = 22.0 mm, line 0; 1.00 % of max |ref| 2050 microstrain",20.6 microstrain = 1.00 % of max |ref|
+TM1,TM1-GN-A-T300,"profiles eps_vol at 5600 s, r >= 7.5 mm, theta = 0 and 90 deg [microstrain]",-1790.11,-1774.03,16.08,<= 5 % (of max |ref|),pass,"t = 5600 s, r = 30.0 mm, line 2; 0.60 % of max |ref| 2685 microstrain",16.1 microstrain = 0.60 % of max |ref|
